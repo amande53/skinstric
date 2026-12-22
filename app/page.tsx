@@ -1,3 +1,13 @@
 export default function Home() {
-  return <div></div>;
+  return (
+    <main className="flex flex-1 justify-center items-center  relative">
+      <h1 className="text-[128px] font-light leading-30 tracking-[-0.07em] text-center text-[#1a1b1c]">
+        Sophisticated <br /> skincare
+      </h1>
+      <p className="uppercase absolute font-normal text-sm/[24px] bottom-6 left-8 w-79">
+        Skinstric developed an A.I. that creates a highly-personalised routine tailored to what your
+        skin needs.
+      </p>
+    </main>
+  );
 }
