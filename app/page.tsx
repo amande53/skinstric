@@ -1,3 +1,5 @@
+import DiamondButton from "@/component/DiamondButton";
+
 export default function Home() {
   return (
     <main className="flex flex-1 justify-center items-center  relative">
@@ -8,6 +10,19 @@ export default function Home() {
         Skinstric developed an A.I. that creates a highly-personalised routine tailored to what your
         skin needs.
       </p>
+      <div className="absolute top-1/2 -trabskate-y-1/2 right-8">
+        <DiamondButton
+          href="/testing"
+          direction="right"
+          label="Take Test"
+        />
+      </div>
+      <div className="absolute top-1/2 -trabskate-y-1/2 left-8">
+        <DiamondButton
+          direction="left"
+          label="Discover A.I."
+        />
+      </div>
     </main>
   );
 }
