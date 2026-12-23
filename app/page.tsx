@@ -46,9 +46,9 @@ export default function Home() {
         Skinstric developed an A.I. that creates a highly-personalised routine tailored to what your
         skin needs.
       </p>
-      <div className="right-side absolute border-2 border-dotted border-[#a0a4ab] size-[426px] rotate-45 top-1/2 -translate-y-1/2 right-0 translate-x-1/2 pointer-events-none" />
-      <div className="extra-right opacity-0 absolute border-2 border-dotted border-[#a0a4ab]/70 size-[482px] rotate-45 top-1/2 -translate-y-1/2 right-0 translate-x-1/2 pointer-events-none" />
-      <div className="extra-right opacity-0 absolute border-2 border-dotted border-[#a0a4ab]/50 size-[539px] rotate-45 top-1/2 -translate-y-1/2 right-0 translate-x-1/2 pointer-events-none" />
+      <div className="right-side absolute border-2 border-dotted border-[#a0a4ab] size-106.5 rotate-45 top-1/2 -translate-y-1/2 right-0 translate-x-1/2 pointer-events-none" />
+      <div className="extra-right opacity-0 absolute border-2 border-dotted border-[#a0a4ab]/70 size-120.5 rotate-45 top-1/2 -translate-y-1/2 right-0 translate-x-1/2 pointer-events-none" />
+      <div className="extra-right opacity-0 absolute border-2 border-dotted border-[#a0a4ab]/50 size-134.75 rotate-45 top-1/2 -translate-y-1/2 right-0 translate-x-1/2 pointer-events-none" />
       <div
         onMouseEnter={() => rightTimeline.current?.play()}
         onMouseLeave={() => rightTimeline.current?.reverse()}
@@ -60,9 +60,9 @@ export default function Home() {
           label="Take Test"
         />
       </div>
-      <div className="left-side absolute border-2 border-dotted border-[#a0a4ab] size-[426px] rotate-45 top-1/2 -translate-y-1/2 left-0 -translate-x-1/2 pointer-events-none" />
-      <div className="extra-left opacity-0 absolute border-2 border-dotted border-[#a0a4ab]/70 size-[482px] rotate-45 top-1/2 -translate-y-1/2 left-0 -translate-x-1/2 pointer-events-none" />
-      <div className="extra-left opacity-0 absolute border-2 border-dotted border-[#a0a4ab]/50 size-[539px] rotate-45 top-1/2 -translate-y-1/2 left-0 -translate-x-1/2 pointer-events-none" />
+      <div className="left-side absolute border-2 border-dotted border-[#a0a4ab] size-106.5 rotate-45 top-1/2 -translate-y-1/2 left-0 -translate-x-1/2 pointer-events-none" />
+      <div className="extra-left opacity-0 absolute border-2 border-dotted border-[#a0a4ab]/70 size-120.5 rotate-45 top-1/2 -translate-y-1/2 left-0 -translate-x-1/2 pointer-events-none" />
+      <div className="extra-left opacity-0 absolute border-2 border-dotted border-[#a0a4ab]/50 size-134.75 rotate-45 top-1/2 -translate-y-1/2 left-0 -translate-x-1/2 pointer-events-none" />
       <div
         onMouseEnter={() => leftTimeline.current?.play()}
         onMouseLeave={() => leftTimeline.current?.reverse()}
