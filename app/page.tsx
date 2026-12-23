@@ -4,54 +4,69 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRef } from "react";
 import DiamondButton from "@/component/DiamondButton";
+import DottedDiamond from "@/component/DottedDiamond";
 
 gsap.registerPlugin(useGSAP);
 export default function Home() {
   const container = useRef<HTMLElement>(null);
-  const rightTimeline = useRef<gsap.core.Timeline | null>(null);
-  const leftTimeline = useRef<gsap.core.Timeline | null>(null);
 
-  useGSAP(
+  const { contextSafe } = useGSAP(
     () => {
-      // Hovering Take Test: left side fades, headline slides left
-      const right = gsap.timeline({ paused: true, defaults: { duration: 0.7 } });
-      right.fromTo(".left-side", { autoAlpha: 1 }, { autoAlpha: 0 });
-      right.fromTo("h1", { x: 0 }, { x: (i, el) => 32 - el.offsetLeft }, "<");
-      right.fromTo(".second-line", { x: 0 }, { x: (i, el) => -el.offsetLeft }, "<");
-      right.fromTo(".extra-right", { opacity: 0 }, { opacity: 1, stagger: 0.1 }, "<");
-      rightTimeline.current = right;
-
-      // Hovering Discover A.I.: the mirror image
-      const spaceAfter = (el: HTMLElement) =>
-        el.parentElement!.clientWidth - el.offsetLeft - el.offsetWidth;
-
-      const left = gsap.timeline({ paused: true, defaults: { duration: 0.7 } });
-      left.fromTo(".right-side", { autoAlpha: 1 }, { autoAlpha: 0 });
-      left.fromTo("h1", { x: 0 }, { x: (i, el) => spaceAfter(el) - 32 }, "<");
-      left.fromTo(".second-line", { x: 0 }, { x: (i, el) => spaceAfter(el) }, "<");
-      left.fromTo(".extra-left", { opacity: 0 }, { opacity: 1, stagger: 0.1 }, "<");
-      leftTimeline.current = left;
+      // When the page loads, only the headline fades in
+      gsap.to("h1", { opacity: 1, duration: 1.5, ease: "power2.inOut" });
     },
     { scope: container }
   );
+
+  // The two kinds of hover moves. overwrite: true means "drop whatever you were doing"
+  const fade = (duration: number) => ({ duration, ease: "power2.inOut", overwrite: true });
+  const slide = (delay: number) => ({ duration: 0.7, delay, ease: "power2.inOut", overwrite: true });
+
+  // The headline slides 320px, or stops 32px from the edge on smaller screens
+  const slideLeft = (i: number, el: HTMLElement) => Math.max(-320, 32 - el.offsetLeft);
+  const slideRight = (i: number, el: HTMLElement) => Math.min(320, el.offsetLeft - 32);
+
+  // Take Test: left side fades out, headline slides left
+  const enterTakeTest = contextSafe(() => {
+    gsap.to(".left-side", { autoAlpha: 0, ...fade(0.4) });
+    gsap.to("h1", { x: slideLeft, opacity: 1, ...slide(0.1) });
+    gsap.to(".second-line", { x: (i, el) => -el.offsetLeft, ...slide(0.1) });
+  });
+  const leaveTakeTest = contextSafe(() => {
+    gsap.to(".left-side", { autoAlpha: 1, ...fade(0.4) });
+    gsap.to("h1", { x: 0, opacity: 1, ...slide(0.1) });
+    gsap.to(".second-line", { x: 0, ...slide(0.01) });
+  });
+
+  // Discover A.I.: the mirror image
+  const enterDiscover = contextSafe(() => {
+    gsap.to(".right-side", { autoAlpha: 0, ...fade(0.3) });
+    gsap.to("h1", { x: slideRight, opacity: 1, ...slide(0.1) });
+    gsap.to(".second-line", { x: (i, el) => el.offsetLeft, ...slide(0.01) });
+  });
+  const leaveDiscover = contextSafe(() => {
+    gsap.to(".right-side", { autoAlpha: 1, ...fade(0.3) });
+    gsap.to("h1", { x: 0, opacity: 1, ...slide(0.01) });
+    gsap.to(".second-line", { x: 0, ...slide(0.01) });
+  });
+
   return (
     <main
       ref={container}
       className="flex flex-1 justify-center items-center relative overflow-hidden"
     >
-      <h1 className="relative text-[128px] font-light leading-30 tracking-[-0.07em] text-center text-[#1a1b1c]">
+      <h1 className="opacity-0 relative text-[128px] font-light leading-30 tracking-[-0.07em] text-center text-[#1a1b1c]">
         Sophisticated <br /> <span className="second-line inline-block">skincare</span>
       </h1>
-      <p className="uppercase absolute font-normal text-sm/[24px] bottom-6 left-8 w-79">
-        Skinstric developed an A.I. that creates a highly-personalised routine tailored to what your
-        skin needs.
+      <p className="uppercase absolute font-normal text-sm/[24px] bottom-6.5 left-8 whitespace-nowrap">
+        Skinstric developed an A.I. that creates <br />
+        a highly-personalised routine tailored to <br />
+        what your skin needs.
       </p>
-      <div className="right-side absolute border-2 border-dotted border-[#a0a4ab] size-106.5 rotate-45 top-1/2 -translate-y-1/2 right-0 translate-x-1/2 pointer-events-none" />
-      <div className="extra-right opacity-0 absolute border-2 border-dotted border-[#a0a4ab]/70 size-120.5 rotate-45 top-1/2 -translate-y-1/2 right-0 translate-x-1/2 pointer-events-none" />
-      <div className="extra-right opacity-0 absolute border-2 border-dotted border-[#a0a4ab]/50 size-134.75 rotate-45 top-1/2 -translate-y-1/2 right-0 translate-x-1/2 pointer-events-none" />
+      <DottedDiamond size={602} className="right-side top-1/2 -translate-y-1/2 right-0 translate-x-1/2" />
       <div
-        onMouseEnter={() => rightTimeline.current?.play()}
-        onMouseLeave={() => rightTimeline.current?.reverse()}
+        onMouseEnter={enterTakeTest}
+        onMouseLeave={leaveTakeTest}
         className="right-side absolute top-1/2 -translate-y-1/2 right-8"
       >
         <DiamondButton
@@ -60,12 +75,10 @@ export default function Home() {
           label="Take Test"
         />
       </div>
-      <div className="left-side absolute border-2 border-dotted border-[#a0a4ab] size-106.5 rotate-45 top-1/2 -translate-y-1/2 left-0 -translate-x-1/2 pointer-events-none" />
-      <div className="extra-left opacity-0 absolute border-2 border-dotted border-[#a0a4ab]/70 size-120.5 rotate-45 top-1/2 -translate-y-1/2 left-0 -translate-x-1/2 pointer-events-none" />
-      <div className="extra-left opacity-0 absolute border-2 border-dotted border-[#a0a4ab]/50 size-134.75 rotate-45 top-1/2 -translate-y-1/2 left-0 -translate-x-1/2 pointer-events-none" />
+      <DottedDiamond size={602} className="left-side top-1/2 -translate-y-1/2 left-0 -translate-x-1/2" />
       <div
-        onMouseEnter={() => leftTimeline.current?.play()}
-        onMouseLeave={() => leftTimeline.current?.reverse()}
+        onMouseEnter={enterDiscover}
+        onMouseLeave={leaveDiscover}
         className="left-side absolute top-1/2 -translate-y-1/2 left-8"
       >
         <DiamondButton
