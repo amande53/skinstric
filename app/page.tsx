@@ -8,16 +8,29 @@ import DiamondButton from "@/component/DiamondButton";
 gsap.registerPlugin(useGSAP);
 export default function Home() {
   const container = useRef<HTMLElement>(null);
-  const timeline = useRef<gsap.core.Timeline | null>(null);
+  const rightTimeline = useRef<gsap.core.Timeline | null>(null);
+  const leftTimeline = useRef<gsap.core.Timeline | null>(null);
 
   useGSAP(
     () => {
-      const tl = gsap.timeline({ paused: true });
-      tl.to(".left-side", { autoAlpha: 0, duration: 0.7 });
-      tl.to("h1", { x: (i, el) => 32 - el.offsetLeft, duration: 0.7 }, "<");
-      tl.to(".second-line", { x: (i, el) => -el.offsetLeft, duration: 0.7 }, "<");
-      tl.to(".extra-line", { opacity: 1, duration: 0.7, stagger: 0.1 }, "<");
-      timeline.current = tl;
+      // Hovering Take Test: left side fades, headline slides left
+      const right = gsap.timeline({ paused: true, defaults: { duration: 0.7 } });
+      right.fromTo(".left-side", { autoAlpha: 1 }, { autoAlpha: 0 });
+      right.fromTo("h1", { x: 0 }, { x: (i, el) => 32 - el.offsetLeft }, "<");
+      right.fromTo(".second-line", { x: 0 }, { x: (i, el) => -el.offsetLeft }, "<");
+      right.fromTo(".extra-right", { opacity: 0 }, { opacity: 1, stagger: 0.1 }, "<");
+      rightTimeline.current = right;
+
+      // Hovering Discover A.I.: the mirror image
+      const spaceAfter = (el: HTMLElement) =>
+        el.parentElement!.clientWidth - el.offsetLeft - el.offsetWidth;
+
+      const left = gsap.timeline({ paused: true, defaults: { duration: 0.7 } });
+      left.fromTo(".right-side", { autoAlpha: 1 }, { autoAlpha: 0 });
+      left.fromTo("h1", { x: 0 }, { x: (i, el) => spaceAfter(el) - 32 }, "<");
+      left.fromTo(".second-line", { x: 0 }, { x: (i, el) => spaceAfter(el) }, "<");
+      left.fromTo(".extra-left", { opacity: 0 }, { opacity: 1, stagger: 0.1 }, "<");
+      leftTimeline.current = left;
     },
     { scope: container }
   );
@@ -34,11 +47,11 @@ export default function Home() {
         skin needs.
       </p>
       <div className="right-side absolute border-2 border-dotted border-[#a0a4ab] size-[426px] rotate-45 top-1/2 -translate-y-1/2 right-0 translate-x-1/2 pointer-events-none" />
-      <div className="extra-line opacity-0 absolute border-2 border-dotted border-[#a0a4ab]/40 size-[482px] rotate-45 top-1/2 -translate-y-1/2 right-0 translate-x-1/2 pointer-events-none" />
-      <div className="extra-line opacity-0 absolute border-2 border-dotted border-[#a0a4ab]/20 size-[539px] rotate-45 top-1/2 -translate-y-1/2 right-0 translate-x-1/2 pointer-events-none" />
+      <div className="extra-right opacity-0 absolute border-2 border-dotted border-[#a0a4ab]/70 size-[482px] rotate-45 top-1/2 -translate-y-1/2 right-0 translate-x-1/2 pointer-events-none" />
+      <div className="extra-right opacity-0 absolute border-2 border-dotted border-[#a0a4ab]/50 size-[539px] rotate-45 top-1/2 -translate-y-1/2 right-0 translate-x-1/2 pointer-events-none" />
       <div
-        onMouseEnter={() => timeline.current?.play()}
-        onMouseLeave={() => timeline.current?.reverse()}
+        onMouseEnter={() => rightTimeline.current?.play()}
+        onMouseLeave={() => rightTimeline.current?.reverse()}
         className="right-side absolute top-1/2 -translate-y-1/2 right-8"
       >
         <DiamondButton
@@ -47,8 +60,14 @@ export default function Home() {
           label="Take Test"
         />
       </div>
-      <div className="left-side absolute border-2 border-dotted border-[#a0a4ab]/60 size-[426px] rotate-45 top-1/2 -translate-y-1/2 left-0 -translate-x-1/2 pointer-events-none" />
-      <div className="left-side absolute top-1/2 -translate-y-1/2 left-8">
+      <div className="left-side absolute border-2 border-dotted border-[#a0a4ab] size-[426px] rotate-45 top-1/2 -translate-y-1/2 left-0 -translate-x-1/2 pointer-events-none" />
+      <div className="extra-left opacity-0 absolute border-2 border-dotted border-[#a0a4ab]/70 size-[482px] rotate-45 top-1/2 -translate-y-1/2 left-0 -translate-x-1/2 pointer-events-none" />
+      <div className="extra-left opacity-0 absolute border-2 border-dotted border-[#a0a4ab]/50 size-[539px] rotate-45 top-1/2 -translate-y-1/2 left-0 -translate-x-1/2 pointer-events-none" />
+      <div
+        onMouseEnter={() => leftTimeline.current?.play()}
+        onMouseLeave={() => leftTimeline.current?.reverse()}
+        className="left-side absolute top-1/2 -translate-y-1/2 left-8"
+      >
         <DiamondButton
           direction="left"
           label="Discover A.I."
