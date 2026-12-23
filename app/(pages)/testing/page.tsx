@@ -4,12 +4,25 @@ import { useState } from "react";
 
 const TestingPage = () => {
   const [name, setName] = useState<string>("");
-  const [location, setLocation] = useState<string>("");
-  const [step, setStep] = useState<"name" | "location">("name");
+  const [city, setCity] = useState<string>("");
+  const [step, setStep] = useState<"name" | "city">("name");
+  const [error, setError] = useState<string>("");
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setStep("location");
+    const answer = (onName ? name : city).trim();
+    const regex = /[^\p{L}\s'.-]/u;
+
+    if (answer === "") {
+      setError(`Please enter your ${step}`);
+      return;
+    }
+    if (regex.test(answer)) {
+      setError(`Please enter a valid ${step} without numbers or special characters`);
+      return;
+    }
+    setError("");
+    setStep("city");
   };
 
   const onName = step === "name";
@@ -31,10 +44,11 @@ const TestingPage = () => {
         onSubmit={handleSubmit}
       >
         <p className="uppercase  opacity-40 text-sm leading-6 h-6">Click to type</p>
+        <p className="text-red-500 text-sm mb-2">{error}</p>
         <input
           type="text"
-          value={onName ? name : location}
-          onChange={onName ? (e) => setName(e.target.value) : (e) => setLocation(e.target.value)}
+          value={onName ? name : city}
+          onChange={onName ? (e) => setName(e.target.value) : (e) => setCity(e.target.value)}
           placeholder={onName ? "Introduce Yourself" : "Where are you from?"}
           className="text-[60px] placeholder-[#1a1b1c] text-center tracking-[-7%] leading-16 border-b w-110 outline-none"
         />
