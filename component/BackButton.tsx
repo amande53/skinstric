@@ -1,0 +1,22 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import DiamondButton from "./design/DiamondButton";
+
+const backTo: Record<string, string> = {
+  "/testing": "/",
+  "/result": "/testing",
+};
+
+export default function BackButton() {
+  const pathName = usePathname();
+  return (
+    <div className="absolute bottom-9 left-8">
+      <DiamondButton
+        direction="left"
+        label="Back"
+        href={backTo[pathName] ?? "/"}
+      />
+    </div>
+  );
+}

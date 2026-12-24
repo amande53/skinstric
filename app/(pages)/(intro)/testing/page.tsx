@@ -2,8 +2,8 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useEffect, useRef, useState } from "react";
-import DiamondButton from "@/component/DiamondButton";
-import DottedDiamond from "@/component/DottedDiamond";
+import DiamondButton from "@/component/design/DiamondButton";
+import SpinningDiamonds from "@/component/design/SpinningDiamonds";
 
 gsap.registerPlugin(useGSAP);
 
@@ -14,6 +14,7 @@ const TestingPage = () => {
   const [error, setError] = useState<string>("");
   const container = useRef<HTMLElement>(null);
   const isAsking = step === "name" || step === "city";
+  const sizes: [number, number, number] = [602, 682, 762];
 
   // When Proceed appears, it slides in from the left, then settles with a bounce
   useGSAP(
@@ -87,16 +88,6 @@ const TestingPage = () => {
       ref={container}
       className="flex flex-1 justify-center items-center relative overflow-hidden"
     >
-      <h1 className="absolute top-21.5 left-8 uppercase font-semibold text-base leading-6 tracking-[-2%]">
-        To start analysis
-      </h1>
-      <div className="absolute bottom-9 left-8">
-        <DiamondButton
-          direction="left"
-          label="Back"
-          href="/"
-        />
-      </div>
       {step === "done" && (
         <div className="proceed opacity-0 absolute bottom-9 right-8">
           <DiamondButton
@@ -106,20 +97,7 @@ const TestingPage = () => {
           />
         </div>
       )}
-      <DottedDiamond
-        size={602}
-        className="animate-[spin_85s_linear_infinite]"
-      />
-      <DottedDiamond
-        size={682}
-        opacity={0.6}
-        className="rotate-5 animate-[spin_70s_linear_infinite]"
-      />
-      <DottedDiamond
-        size={762}
-        opacity={0.3}
-        className="rotate-10 animate-[spin_50s_linear_infinite]"
-      />
+      <SpinningDiamonds sizes={sizes} />
 
       {isAsking && (
         <form

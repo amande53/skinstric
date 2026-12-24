@@ -3,8 +3,8 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRef } from "react";
-import DiamondButton from "@/component/DiamondButton";
-import DottedDiamond from "@/component/DottedDiamond";
+import DiamondButton from "@/component/design/DiamondButton";
+import DottedDiamond from "@/component/design/DottedDiamond";
 
 gsap.registerPlugin(useGSAP);
 export default function Home() {
@@ -20,7 +20,12 @@ export default function Home() {
 
   // The two kinds of hover moves. overwrite: true means "drop whatever you were doing"
   const fade = (duration: number) => ({ duration, ease: "power2.inOut", overwrite: true });
-  const slide = (delay: number) => ({ duration: 0.7, delay, ease: "power2.inOut", overwrite: true });
+  const slide = (delay: number) => ({
+    duration: 0.7,
+    delay,
+    ease: "power2.inOut",
+    overwrite: true,
+  });
 
   // The headline slides 320px, or stops 32px from the edge on smaller screens
   const slideLeft = (i: number, el: HTMLElement) => Math.max(-320, 32 - el.offsetLeft);
@@ -63,7 +68,10 @@ export default function Home() {
         a highly-personalised routine tailored to <br />
         what your skin needs.
       </p>
-      <DottedDiamond size={602} className="right-side top-1/2 -translate-y-1/2 right-0 translate-x-1/2" />
+      <DottedDiamond
+        size={602}
+        className="right-side top-1/2 -translate-y-1/2 right-0 translate-x-1/2"
+      />
       <div
         onMouseEnter={enterTakeTest}
         onMouseLeave={leaveTakeTest}
@@ -75,7 +83,10 @@ export default function Home() {
           label="Take Test"
         />
       </div>
-      <DottedDiamond size={602} className="left-side top-1/2 -translate-y-1/2 left-0 -translate-x-1/2" />
+      <DottedDiamond
+        size={602}
+        className="left-side top-1/2 -translate-y-1/2 left-0 -translate-x-1/2"
+      />
       <div
         onMouseEnter={enterDiscover}
         onMouseLeave={leaveDiscover}
