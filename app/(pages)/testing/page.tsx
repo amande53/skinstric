@@ -1,7 +1,7 @@
 "use client";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import DiamondButton from "@/component/DiamondButton";
 import DottedDiamond from "@/component/DottedDiamond";
 
@@ -30,7 +30,9 @@ const TestingPage = () => {
     { scope: container, dependencies: [step] }
   );
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onName = step === "name";
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const answer = (onName ? name : city).trim();
     const regex = /[^\p{L}\s'.-]/u;
@@ -44,10 +46,37 @@ const TestingPage = () => {
       return;
     }
     setError("");
-    setStep(`${onName ? "city" : "done"}`);
+    if (onName) {
+      setStep("city");
+      return;
+    }
+
+    try {
+      const response = await fetch(
+        "https://us-central1-api-skinstric-ai.cloudfunctions.net/skinstricPhaseOne",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: name.trim(), location: answer }),
+        }
+      );
+      if (!response.ok) throw new Error("Request failed");
+      console.log(await response.json());
+      localStorage.setItem("user", JSON.stringify({ name: name.trim(), location: answer }));
+      setStep("done");
+    } catch {
+      setError("Something went wrong. Please try again.");
+    }
   };
 
-  const onName = step === "name";
+  useEffect(() => {
+    return () => {
+      setStep("name");
+      setName("");
+      setCity("");
+      setError("");
+    };
+  }, []);
 
   return (
     <main
@@ -62,12 +91,6 @@ const TestingPage = () => {
           direction="left"
           label="Back"
           href="/"
-          onClick={() => {
-            setStep("name");
-            setName("");
-            setCity("");
-            setError("");
-          }}
         />
       </div>
       {step === "done" && (
