@@ -141,7 +141,7 @@ const TestingPage = () => {
               }
             }}
             placeholder={onName ? "Introduce Yourself" : "Where are you from?"}
-            className="text-[60px] placeholder-[#1a1b1c] text-center tracking-[-0.07em] leading-16 mt-0.5 h-16.25 border-b field-sizing-content min-w-16 max-w-[90vw] outline-none"
+            className="text-[60px] placeholder-[#1a1b1c]/50 text-center tracking-[-0.07em] leading-16 mt-0.5 h-16.25 border-b field-sizing-content min-w-16 max-w-[90vw] outline-none"
           />
           <p className="absolute top-full mt-3 text-red-500 text-sm whitespace-nowrap">{error}</p>
         </form>
