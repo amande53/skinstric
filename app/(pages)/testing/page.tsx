@@ -10,9 +10,10 @@ gsap.registerPlugin(useGSAP);
 const TestingPage = () => {
   const [name, setName] = useState<string>("");
   const [city, setCity] = useState<string>("");
-  const [step, setStep] = useState<"name" | "city" | "done">("name");
+  const [step, setStep] = useState<"name" | "city" | "loading" | "done">("name");
   const [error, setError] = useState<string>("");
   const container = useRef<HTMLElement>(null);
+  const isAsking = step === "name" || step === "city";
 
   // When Proceed appears, it slides in from the left, then settles with a bounce
   useGSAP(
@@ -51,7 +52,9 @@ const TestingPage = () => {
       return;
     }
 
+    setStep("loading");
     try {
+      await new Promise((resolve) => setTimeout(resolve, 1500));
       const response = await fetch(
         "https://us-central1-api-skinstric-ai.cloudfunctions.net/skinstricPhaseOne",
         {
@@ -65,6 +68,7 @@ const TestingPage = () => {
       localStorage.setItem("user", JSON.stringify({ name: name.trim(), location: answer }));
       setStep("done");
     } catch {
+      setStep("city");
       setError("Something went wrong. Please try again.");
     }
   };
@@ -116,29 +120,48 @@ const TestingPage = () => {
         opacity={0.3}
         className="rotate-10 animate-[spin_50s_linear_infinite]"
       />
-      <form
-        className="relative -translate-y-3 flex flex-col items-center"
-        onSubmit={handleSubmit}
-      >
-        <p className="uppercase opacity-40 text-sm leading-6 h-6">
-          {onName || city === "" ? "Click to type" : "Where are you from?"}
-        </p>
-        <input
-          type="text"
-          value={onName ? name : city}
-          onChange={(e) => {
-            if (onName) {
-              setName(e.target.value);
-            } else {
-              setCity(e.target.value);
-              setStep("city");
-            }
-          }}
-          placeholder={onName ? "Introduce Yourself" : "Where are you from?"}
-          className="text-[60px] placeholder-[#1a1b1c] text-center tracking-[-0.07em] leading-16 mt-0.5 h-16.25 border-b field-sizing-content min-w-16 max-w-[90vw] outline-none"
-        />
-        <p className="absolute top-full mt-3 text-red-500 text-sm whitespace-nowrap">{error}</p>
-      </form>
+
+      {isAsking && (
+        <form
+          className="relative -translate-y-3 flex flex-col items-center"
+          onSubmit={handleSubmit}
+        >
+          <p className="uppercase opacity-40 text-sm leading-6 h-6">
+            {onName || city === "" ? "Click to type" : "Where are you from?"}
+          </p>
+          <input
+            type="text"
+            value={onName ? name : city}
+            onChange={(e) => {
+              if (onName) {
+                setName(e.target.value);
+              } else {
+                setCity(e.target.value);
+                setStep("city");
+              }
+            }}
+            placeholder={onName ? "Introduce Yourself" : "Where are you from?"}
+            className="text-[60px] placeholder-[#1a1b1c] text-center tracking-[-0.07em] leading-16 mt-0.5 h-16.25 border-b field-sizing-content min-w-16 max-w-[90vw] outline-none"
+          />
+          <p className="absolute top-full mt-3 text-red-500 text-sm whitespace-nowrap">{error}</p>
+        </form>
+      )}
+      {step === "loading" && (
+        <div className="flex flex-col items-center">
+          <p className="text-lg opacity-60">Processing Submission</p>
+          <div className="flex gap-4 py-8">
+            <div className="size-2 rounded-full bg-[#1a1b1c] opacity-30 animate-[bounce_1s_infinite_0ms]" />
+            <div className="size-2 rounded-full bg-[#1a1b1c] opacity-30 animate-[bounce_1s_infinite_250ms]" />
+            <div className="size-2 rounded-full bg-[#1a1b1c] opacity-30 animate-[bounce_1s_infinite_500ms]" />
+          </div>
+        </div>
+      )}
+      {step === "done" && (
+        <div className="flex flex-col items-center gap-4">
+          <p className="text-2xl">Thank You!</p>
+          <p className="text-lg opacity-60">Proceed for the next step</p>
+        </div>
+      )}
     </main>
   );
 };
