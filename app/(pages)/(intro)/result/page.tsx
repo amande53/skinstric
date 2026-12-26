@@ -8,7 +8,12 @@ const ResultPage = () => {
   function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
-    console.log(file);
+    const reader = new FileReader();
+    reader.onload = () => {
+      const base64 = String(reader.result).split(",")[1];
+      console.log(base64.slice(0, 50));
+    };
+    reader.readAsDataURL(file);
   }
   return (
     <main className="flex flex-1 relative overflow-hidden">
