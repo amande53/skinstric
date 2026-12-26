@@ -1,7 +1,7 @@
 "use client";
 import CategoryBox from "@/component/analysis/CategoryBox";
 import { useEffect, useState } from "react";
-import { sortScores } from "@/lib/sortScores";
+import { sortAges, sortScores } from "@/lib/sortScores";
 import ScoreRow from "@/component/analysis/ScoreRow";
 import ScoreCircle from "@/component/analysis/ScoreCircle";
 
@@ -27,7 +27,8 @@ const DemographicsPage = () => {
     }
   }, []);
 
-  const rows = analysis ? sortScores(analysis[category]) : [];
+  const sortRows = category === "age" ? sortAges : sortScores;
+  const rows = analysis ? sortRows(analysis[category]) : [];
   const currentScore = analysis?.[category][answerFor(category)] ?? 0;
 
   return (
