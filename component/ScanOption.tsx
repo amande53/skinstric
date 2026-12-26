@@ -19,6 +19,13 @@ export default function ScanOption({ label, icon, corner }: ScanOptionProps) {
           width={136}
           height={136}
         />
+        <Image
+          src="/scan-line.svg"
+          alt=""
+          width={66}
+          height={59}
+          className={`absolute max-w-none ${isTop ? "left-27 -top-7.5" : "right-27 -bottom-7.5 rotate-180"}`}
+        />
         <p
           className={`absolute text-sm uppercase whitespace-nowrap leading-6 ${isTop ? "left-45  -top-12 " : "right-45 -bottom-16 text-right"}`}
         >
