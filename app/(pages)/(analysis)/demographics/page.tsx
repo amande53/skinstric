@@ -1,7 +1,8 @@
 "use client";
-import CategoryBox from "@/component/CategoryBox";
+import CategoryBox from "@/component/analysis/CategoryBox";
 import { useEffect, useState } from "react";
 import { sortScores } from "@/lib/sortScores";
+import ScoreRow from "@/component/analysis/ScoreRow";
 
 const DemographicsPage = () => {
   const [category, setCategory] = useState<"race" | "age" | "gender">("race");
@@ -16,6 +17,8 @@ const DemographicsPage = () => {
       setAnalysis(JSON.parse(saved));
     }
   }, []);
+
+  const rows = analysis ? sortScores(analysis[category]) : [];
   return (
     <main className="flex flex-1 relative gap-4 px-8 pt-76 pb-28">
       <h2 className="absolute top-28.75 left-7.25 text-[72px] leading-16 tracking-[-0.06em] uppercase">
@@ -48,6 +51,24 @@ const DemographicsPage = () => {
           value={analysis ? sortScores(analysis.gender)[0][0] : ""}
         />
       </div>
+      <div className="w-md ml-auto bg-[#f3f3f4] border-t border-[#1a1b1c]">
+        <div className="h-12 px-4 flex justify-between items-center font-medium uppercase opacity-80 tracking-[-0.02em]">
+          <span>{category === "gender" ? "sex" : category}</span>
+          <span>A.I Confidence</span>
+        </div>
+        {rows.map(([name, score]) => (
+          <ScoreRow
+            key={name}
+            label={name}
+            score={score}
+            isSelected={false}
+            onClick={() => {}}
+          />
+        ))}
+      </div>
+      <p className="absolute bottom-10.5 left-1/2 -translate-x-1/2 text-[#a0a4ab] leading-6 tracking-[-0.02em] whitespace-nowrap">
+        If A.I. estimate is wrong, select the correct one.
+      </p>
     </main>
   );
 };

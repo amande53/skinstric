@@ -1,4 +1,4 @@
-import SpinningDiamonds from "./design/SpinningDiamonds";
+import SpinningDiamonds from "../design/SpinningDiamonds";
 import Image from "next/image";
 interface ScanOptionProps {
   label: string;

@@ -1,4 +1,4 @@
-import ForwardButton from "@/component/ForwardButton";
+import ForwardButton from "@/component/layout/ForwardButton";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

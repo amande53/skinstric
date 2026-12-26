@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import DiamondButton from "./design/DiamondButton";
+import DiamondButton from "../design/DiamondButton";
 
 const forwardTo: Record<string, { label: string; href: string }> = {
   "/select": { label: "Get Summary", href: "/demographics" },

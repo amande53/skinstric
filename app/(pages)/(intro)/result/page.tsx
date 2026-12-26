@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import ScanOption from "@/component/ScanOption";
+import ScanOption from "@/component/intro/ScanOption";
 import { analyzeImage } from "@/lib/analyzeImage";
 import { useRouter } from "next/navigation";
 import SpinningDiamonds from "@/component/design/SpinningDiamonds";
