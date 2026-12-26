@@ -3,12 +3,14 @@ const ResultPage = () => {
   return (
     <main className="flex flex-1 relative overflow-hidden">
       <ScanOption
-        label="camera"
+        label="to Scan Your Face "
         icon="/camera-icon.png"
+        corner="top-right"
       />
       <ScanOption
-        label="gallery"
+        label="access Gallery "
         icon="/gallery-icon.png"
+        corner="bottom-left"
       />
     </main>
   );
