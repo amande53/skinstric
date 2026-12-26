@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSelectedLayoutSegment, useSelectedLayoutSegments } from "next/navigation";
 
 export default function Header() {
   const isHome = usePathname() === "/";
-
+  const segments = useSelectedLayoutSegments();
+  const isAnalysis = segments.includes("(analysis)");
   return (
     <nav className="flex flex-row h-16 w-full justify-between absolute z-1000 px-8 items-center">
       <div className="flex flex-row justify-center gap-4 items-center">
@@ -17,7 +18,9 @@ export default function Header() {
         </Link>
         <div className="flex items-center gap-1.5 opacity-60">
           <span className="w-1 h-4.25 border border-r-0 border-[#1a1b1c]" />
-          <p className="uppercase font-semibold text-sm leading-4 tracking-[-0.02em]">Intro</p>
+          <p className="uppercase font-semibold text-sm leading-4 tracking-[-0.02em]">
+            {isAnalysis ? "Analysis" : "Intro"}
+          </p>
           <span className="w-1 h-4.25 border border-l-0 border-[#1a1b1c]" />
         </div>
       </div>

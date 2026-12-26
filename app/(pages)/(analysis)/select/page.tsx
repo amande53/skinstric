@@ -8,10 +8,20 @@ const SelectPage = () => {
         <MenuDiamond
           label="Demographics"
           href="/demographics"
+          outline={602}
         />
-        <MenuDiamond label="Cosmetic Concerns" />
-        <MenuDiamond label="Skin Type Details" />
-        <MenuDiamond label="Weather" />
+        <MenuDiamond
+          label="Cosmetic Concerns"
+          outline={682}
+        />
+        <MenuDiamond
+          label="Skin Type Details"
+          outline={682}
+        />
+        <MenuDiamond
+          label="Weather"
+          outline={762}
+        />
       </div>
       <p className="absolute top-29.5 left-8 text-sm leading-6 uppercase">
         A. I. has estimated the following. <br /> Fix estimated information if needed.
