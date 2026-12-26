@@ -1,5 +1,3 @@
-import BackButton from "../../../component/BackButton";
-
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
@@ -7,7 +5,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         To start analysis
       </h1>
       {children}
-      <BackButton />
     </>
   );
 }

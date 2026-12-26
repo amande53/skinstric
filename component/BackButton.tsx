@@ -6,6 +6,7 @@ import DiamondButton from "./design/DiamondButton";
 const backTo: Record<string, string> = {
   "/testing": "/",
   "/result": "/testing",
+  "/select": "/result",
 };
 
 export default function BackButton() {
