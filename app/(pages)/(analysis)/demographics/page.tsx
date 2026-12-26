@@ -6,10 +6,17 @@ import ScoreRow from "@/component/analysis/ScoreRow";
 
 const DemographicsPage = () => {
   const [category, setCategory] = useState<"race" | "age" | "gender">("race");
+  const [picked, setPicked] = useState<Partial<Record<"race" | "age" | "gender", string>>>({});
   const [analysis, setAnalysis] = useState<Record<
     "race" | "age" | "gender",
     Record<string, number>
   > | null>(null);
+
+  function answerFor(name: "race" | "age" | "gender") {
+    if (!analysis) return "";
+    return picked[name] ?? sortScores(analysis[name])[0][0];
+  }
+
   useEffect(() => {
     const saved = localStorage.getItem("analysis");
     if (saved) {
@@ -19,6 +26,7 @@ const DemographicsPage = () => {
   }, []);
 
   const rows = analysis ? sortScores(analysis[category]) : [];
+
   return (
     <main className="flex flex-1 relative gap-4 px-8 pt-76 pb-28">
       <h2 className="absolute top-28.75 left-7.25 text-[72px] leading-16 tracking-[-0.06em] uppercase">
@@ -32,7 +40,7 @@ const DemographicsPage = () => {
             setCategory("race");
           }}
           label="race"
-          value={analysis ? sortScores(analysis.race)[0][0] : ""}
+          value={answerFor("race")}
         />
         <CategoryBox
           isSelected={category === "age"}
@@ -40,7 +48,7 @@ const DemographicsPage = () => {
             setCategory("age");
           }}
           label="age"
-          value={analysis ? sortScores(analysis.age)[0][0] : ""}
+          value={answerFor("age")}
         />
         <CategoryBox
           isSelected={category === "gender"}
@@ -48,21 +56,21 @@ const DemographicsPage = () => {
             setCategory("gender");
           }}
           label="sex"
-          value={analysis ? sortScores(analysis.gender)[0][0] : ""}
+          value={answerFor("gender")}
         />
       </div>
       <div className="w-md ml-auto bg-[#f3f3f4] border-t border-[#1a1b1c]">
         <div className="h-12 px-4 flex justify-between items-center font-medium uppercase opacity-80 tracking-[-0.02em]">
           <span>{category === "gender" ? "sex" : category}</span>
-          <span>A.I Confidence</span>
+          <span>A. I. Confidence</span>
         </div>
         {rows.map(([name, score]) => (
           <ScoreRow
             key={name}
             label={name}
             score={score}
-            isSelected={false}
-            onClick={() => {}}
+            isSelected={name === answerFor(category)}
+            onClick={() => setPicked({ ...picked, [category]: name })}
           />
         ))}
       </div>
