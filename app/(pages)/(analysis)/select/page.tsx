@@ -1,5 +1,4 @@
 import MenuDiamond from "@/component/design/MenuDiamond";
-import DiamondButton from "@/component/design/DiamondButton";
 
 const SelectPage = () => {
   return (
