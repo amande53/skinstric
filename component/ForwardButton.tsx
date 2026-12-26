@@ -8,7 +8,7 @@ const forwardTo: Record<string, { label: string; href: string }> = {
   "/demographics": { label: "Home", href: "/" },
 };
 
-export default function BackButton() {
+export default function ForwardButton() {
   const pathName = usePathname();
   const next = forwardTo[pathName];
   if (!next) return null;
