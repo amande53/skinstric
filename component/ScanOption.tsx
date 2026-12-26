@@ -4,21 +4,30 @@ interface ScanOptionProps {
   label: string;
   icon: string;
   corner: "top-right" | "bottom-left";
+  onClick?: () => void;
 }
 
-export default function ScanOption({ label, icon, corner }: ScanOptionProps) {
+export default function ScanOption({ label, icon, corner, onClick }: ScanOptionProps) {
   const sizes: [number, number, number] = [405, 444, 482];
   const isTop = "top-right" === corner;
+
   return (
     <div className="flex flex-1 justify-center items-center relative">
       <SpinningDiamonds sizes={sizes} />
       <div className="relative">
-        <Image
-          src={icon}
-          alt=""
-          width={136}
-          height={136}
-        />
+        <button
+          type="button"
+          className="block cursor-pointer"
+          aria-label={`Allow A.I. ${label}`}
+          onClick={onClick}
+        >
+          <Image
+            src={icon}
+            alt=""
+            width={136}
+            height={136}
+          />
+        </button>
         <Image
           src="/scan-line.svg"
           alt=""

@@ -1,7 +1,24 @@
+"use client";
+
+import { useRef } from "react";
 import ScanOption from "../../../../component/ScanOption";
 const ResultPage = () => {
+  const fileInput = useRef<HTMLInputElement>(null);
+
+  function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    console.log(file);
+  }
   return (
     <main className="flex flex-1 relative overflow-hidden">
+      <input
+        type="file"
+        accept="image/*"
+        ref={fileInput}
+        className="hidden"
+        onChange={handleFile}
+      />
       <ScanOption
         label="to Scan Your Face "
         icon="/camera-icon.png"
@@ -11,6 +28,9 @@ const ResultPage = () => {
         label="access Gallery "
         icon="/gallery-icon.png"
         corner="bottom-left"
+        onClick={() => {
+          fileInput.current?.click();
+        }}
       />
     </main>
   );
