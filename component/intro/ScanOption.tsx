@@ -17,7 +17,7 @@ export default function ScanOption({ label, icon, corner, onClick }: ScanOptionP
       <div className="relative">
         <button
           type="button"
-          className="block cursor-pointer"
+          className="block cursor-pointer transition-transform duration-700 ease-in-out hover:scale-108"
           aria-label={`Allow A.I. ${label}`}
           onClick={onClick}
         >

@@ -27,7 +27,7 @@ export default function ScoreCircle({ score }: ScoreCircleProps) {
           pathLength={1}
           strokeDasharray={1}
           strokeDashoffset={1 - score}
-          className="transition-all duration-500"
+          className="transition-all duration-800 ease-[ease]"
         />
       </svg>
       <p className="text-[40px] leading-10 tracking-[-0.05em]">

@@ -41,7 +41,10 @@ const ResultPage = () => {
     <main className="flex flex-1 relative overflow-hidden">
       {isLoading && (
         <div className="absolute inset-0 z-10 bg-[#fcfcfc] flex flex-col justify-center items-center">
-          <SpinningDiamonds sizes={[405, 497, 607]} />
+          <SpinningDiamonds
+            sizes={[405, 497, 607]}
+            fast
+          />
           <p className="text-base font-semibold uppercase">Preparing your analysis...</p>
           <LoadingDots />
         </div>
