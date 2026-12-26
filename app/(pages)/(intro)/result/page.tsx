@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import ScanOption from "../../../../component/ScanOption";
+import { analyzeImage } from "../../../../lib/analyzeImage";
 const ResultPage = () => {
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -9,9 +10,9 @@ const ResultPage = () => {
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = () => {
+    reader.onload = async () => {
       const base64 = String(reader.result).split(",")[1];
-      console.log(base64.slice(0, 50));
+      console.log(await analyzeImage(base64));
     };
     reader.readAsDataURL(file);
   }
