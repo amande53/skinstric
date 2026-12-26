@@ -3,6 +3,7 @@ import CategoryBox from "@/component/analysis/CategoryBox";
 import { useEffect, useState } from "react";
 import { sortScores } from "@/lib/sortScores";
 import ScoreRow from "@/component/analysis/ScoreRow";
+import ScoreCircle from "@/component/analysis/ScoreCircle";
 
 const DemographicsPage = () => {
   const [category, setCategory] = useState<"race" | "age" | "gender">("race");
@@ -22,10 +23,12 @@ const DemographicsPage = () => {
     if (saved) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage only exists in the browser
       setAnalysis(JSON.parse(saved));
+      setPicked({}); // new results shouldn't show picks from an older photo
     }
   }, []);
 
   const rows = analysis ? sortScores(analysis[category]) : [];
+  const currentScore = analysis?.[category][answerFor(category)] ?? 0;
 
   return (
     <main className="flex flex-1 relative gap-4 px-8 pt-76 pb-28">
@@ -59,7 +62,14 @@ const DemographicsPage = () => {
           value={answerFor("gender")}
         />
       </div>
-      <div className="w-md ml-auto bg-[#f3f3f4] border-t border-[#1a1b1c]">
+      <div className="relative flex-1 bg-[#f3f3f4] border-t border-[#1a1b1c]">
+        <p className="px-4 pt-5 text-[40px] leading-10 tracking-tighter first-letter:uppercase">
+          {answerFor(category)}
+          {analysis && category === "age" && " y.o."}
+        </p>
+        <ScoreCircle score={currentScore} />
+      </div>
+      <div className="w-md shrink-0 bg-[#f3f3f4] border-t border-[#1a1b1c]">
         <div className="h-12 px-4 flex justify-between items-center font-medium uppercase opacity-80 tracking-[-0.02em]">
           <span>{category === "gender" ? "sex" : category}</span>
           <span>A. I. Confidence</span>
