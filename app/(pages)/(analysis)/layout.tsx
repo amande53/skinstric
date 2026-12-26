@@ -1,3 +1,5 @@
+import ForwardButton from "@/component/ForwardButton";
+
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
@@ -5,6 +7,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         A. I. Analysis
       </h1>
       {children}
+      <ForwardButton />
     </>
   );
 }

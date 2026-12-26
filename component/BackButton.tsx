@@ -7,6 +7,7 @@ const backTo: Record<string, string> = {
   "/testing": "/",
   "/result": "/testing",
   "/select": "/result",
+  "/demographics": "/select",
 };
 
 export default function BackButton() {

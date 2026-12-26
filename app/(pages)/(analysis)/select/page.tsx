@@ -26,13 +26,6 @@ const SelectPage = () => {
       <p className="absolute top-29.5 left-8 text-sm leading-6 uppercase">
         A. I. has estimated the following. <br /> Fix estimated information if needed.
       </p>
-      <div className="absolute bottom-9 right-8">
-        <DiamondButton
-          label="Get Summary"
-          direction="right"
-          href="/demographics"
-        />
-      </div>
     </main>
   );
 };
