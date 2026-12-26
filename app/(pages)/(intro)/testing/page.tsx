@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { useEffect, useRef, useState } from "react";
 import DiamondButton from "@/component/design/DiamondButton";
 import SpinningDiamonds from "@/component/design/SpinningDiamonds";
+import LoadingDots from "@/component/design/LoadingDots";
 
 gsap.registerPlugin(useGSAP);
 
@@ -127,11 +128,8 @@ const TestingPage = () => {
       {step === "loading" && (
         <div className="flex flex-col items-center">
           <p className="text-lg opacity-60">Processing Submission</p>
-          <div className="flex gap-4 py-8">
-            <div className="size-2 rounded-full bg-[#1a1b1c] opacity-30 animate-[bounce_1s_infinite_0ms]" />
-            <div className="size-2 rounded-full bg-[#1a1b1c] opacity-30 animate-[bounce_1s_infinite_250ms]" />
-            <div className="size-2 rounded-full bg-[#1a1b1c] opacity-30 animate-[bounce_1s_infinite_500ms]" />
-          </div>
+
+          <LoadingDots />
         </div>
       )}
       {step === "done" && (

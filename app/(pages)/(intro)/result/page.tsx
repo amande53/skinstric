@@ -1,17 +1,21 @@
 "use client";
 
-import { useRef, useState } from "react";
-import ScanOption from "../../../../component/ScanOption";
-import { analyzeImage } from "../../../../lib/analyzeImage";
+import { useEffect, useRef, useState } from "react";
+import ScanOption from "@/component/ScanOption";
+import { analyzeImage } from "@/lib/analyzeImage";
 import { useRouter } from "next/navigation";
+import SpinningDiamonds from "@/component/design/SpinningDiamonds";
+import LoadingDots from "../../../../component/design/LoadingDots";
 const ResultPage = () => {
   const fileInput = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const [error, setError] = useState<string>("");
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
+    setIsLoading(true);
     const reader = new FileReader();
     reader.onload = async () => {
       const base64 = String(reader.result).split(",")[1];
@@ -22,12 +26,26 @@ const ResultPage = () => {
         router.push("/select");
       } catch {
         setError("Something went wrong. Please try another photo.");
+        setIsLoading(false);
       }
     };
     reader.readAsDataURL(file);
   }
+
+  useEffect(() => {
+    return () => {
+      setIsLoading(false);
+    };
+  }, []);
   return (
     <main className="flex flex-1 relative overflow-hidden">
+      {isLoading && (
+        <div className="absolute inset-0 z-10 bg-[#fcfcfc] flex flex-col justify-center items-center">
+          <SpinningDiamonds sizes={[405, 497, 607]} />
+          <p className="text-base font-semibold uppercase">Preparing your analysis...</p>
+          <LoadingDots />
+        </div>
+      )}
       <input
         type="file"
         accept="image/*"
