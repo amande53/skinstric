@@ -1,10 +1,13 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import ScanOption from "../../../../component/ScanOption";
 import { analyzeImage } from "../../../../lib/analyzeImage";
+import { useRouter } from "next/navigation";
 const ResultPage = () => {
   const fileInput = useRef<HTMLInputElement>(null);
+  const router = useRouter();
+  const [error, setError] = useState<string>("");
 
   function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -12,7 +15,14 @@ const ResultPage = () => {
     const reader = new FileReader();
     reader.onload = async () => {
       const base64 = String(reader.result).split(",")[1];
-      console.log(await analyzeImage(base64));
+      try {
+        setError("");
+        const analysis = await analyzeImage(base64);
+        localStorage.setItem("analysis", JSON.stringify(analysis));
+        router.push("/select");
+      } catch {
+        setError("Something went wrong. Please try another photo.");
+      }
     };
     reader.readAsDataURL(file);
   }
@@ -38,6 +48,7 @@ const ResultPage = () => {
           fileInput.current?.click();
         }}
       />
+      <p className="absolute bottom-9 left-1/2 -translate-x-1/2 text-red-500 text-sm">{error}</p>
     </main>
   );
 };
