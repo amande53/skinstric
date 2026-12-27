@@ -1,38 +1,17 @@
 "use client";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { useEffect, useRef, useState } from "react";
-import DiamondButton from "@/component/design/DiamondButton";
+import { useEffect, useState } from "react";
+import ProceedButton from "@/component/intro/ProceedButton";
 import SpinningDiamonds from "@/component/design/SpinningDiamonds";
 import LoadingDots from "@/component/design/LoadingDots";
 import { sendUser } from "@/lib/sendUser";
-
-gsap.registerPlugin(useGSAP);
 
 const TestingPage = () => {
   const [name, setName] = useState<string>("");
   const [city, setCity] = useState<string>("");
   const [step, setStep] = useState<"name" | "city" | "loading" | "done">("name");
   const [error, setError] = useState<string>("");
-  const container = useRef<HTMLElement>(null);
   const isAsking = step === "name" || step === "city";
   const sizes: [number, number, number] = [602, 682, 762];
-
-  // When Proceed appears, it slides in from the left, then settles with a bounce
-  useGSAP(
-    () => {
-      if (step !== "done") return;
-      gsap
-        .timeline()
-        .fromTo(
-          ".proceed",
-          { x: "-200%", y: "-10%", opacity: 0 },
-          { x: 0, opacity: 1, duration: 1.5, ease: "power4.out" }
-        )
-        .to(".proceed", { y: 0, duration: 1, ease: "elastic.out(1, 0.3)" });
-    },
-    { scope: container, dependencies: [step] }
-  );
 
   const onName = step === "name";
 
@@ -77,19 +56,8 @@ const TestingPage = () => {
   }, []);
 
   return (
-    <main
-      ref={container}
-      className="flex flex-1 justify-center items-center relative overflow-hidden"
-    >
-      {step === "done" && (
-        <div className="proceed opacity-0 absolute bottom-9 right-8">
-          <DiamondButton
-            direction="right"
-            label="Proceed"
-            href="/result"
-          />
-        </div>
-      )}
+    <main className="flex flex-1 justify-center items-center relative overflow-hidden">
+      {step === "done" && <ProceedButton />}
       <SpinningDiamonds sizes={sizes} />
 
       {isAsking && (
