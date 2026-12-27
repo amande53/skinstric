@@ -6,16 +6,20 @@ import ScoreRow from "@/component/analysis/ScoreRow";
 import ScoreCircle from "@/component/analysis/ScoreCircle";
 import Link from "next/link";
 
+type Category = "race" | "age" | "gender";
+const categories: { name: Category; label: string }[] = [
+  { name: "race", label: "race" },
+  { name: "age", label: "age" },
+  { name: "gender", label: "sex" },
+];
+
 const DemographicsPage = () => {
-  const [category, setCategory] = useState<"race" | "age" | "gender">("race");
-  const [picked, setPicked] = useState<Partial<Record<"race" | "age" | "gender", string>>>({});
-  const [analysis, setAnalysis] = useState<Record<
-    "race" | "age" | "gender",
-    Record<string, number>
-  > | null>(null);
+  const [category, setCategory] = useState<Category>("race");
+  const [picked, setPicked] = useState<Partial<Record<Category, string>>>({});
+  const [analysis, setAnalysis] = useState<Record<Category, Record<string, number>> | null>(null);
   const [hasLooked, setHasLooked] = useState(false);
 
-  function answerFor(name: "race" | "age" | "gender") {
+  function answerFor(name: Category) {
     if (!analysis) return "";
     return picked[name] ?? sortScores(analysis[name])[0][0];
   }
@@ -32,7 +36,8 @@ const DemographicsPage = () => {
 
   const sortRows = category === "age" ? sortAges : sortScores;
   const rows = analysis ? sortRows(analysis[category]) : [];
-  const currentScore = analysis?.[category][answerFor(category)] ?? 0;
+  const currentAnswer = answerFor(category);
+  const currentScore = analysis?.[category][currentAnswer] ?? 0;
 
   if (hasLooked && !analysis) {
     return (
@@ -50,34 +55,21 @@ const DemographicsPage = () => {
   return (
     <main className="flex flex-1 relative gap-4 px-8 pt-76 pb-28">
       <div className="flex flex-col gap-2">
-        <CategoryBox
-          isSelected={category === "race"}
-          onClick={() => {
-            setCategory("race");
-          }}
-          label="race"
-          value={answerFor("race")}
-        />
-        <CategoryBox
-          isSelected={category === "age"}
-          onClick={() => {
-            setCategory("age");
-          }}
-          label="age"
-          value={answerFor("age")}
-        />
-        <CategoryBox
-          isSelected={category === "gender"}
-          onClick={() => {
-            setCategory("gender");
-          }}
-          label="sex"
-          value={answerFor("gender")}
-        />
+        {categories.map(({ name, label }) => (
+          <CategoryBox
+            key={name}
+            label={label}
+            isSelected={category === name}
+            onClick={() => {
+              setCategory(name);
+            }}
+            value={answerFor(name)}
+          />
+        ))}
       </div>
       <div className="relative flex-1 bg-surface border-t border-foreground">
         <p className="px-4 pt-5 text-[40px] leading-10 tracking-tighter first-letter:uppercase">
-          {answerFor(category)}
+          {currentAnswer}
           {analysis && category === "age" && " y.o."}
         </p>
         <ScoreCircle score={currentScore} />
@@ -92,7 +84,7 @@ const DemographicsPage = () => {
             key={name}
             label={name}
             score={score}
-            isSelected={name === answerFor(category)}
+            isSelected={name === currentAnswer}
             onClick={() => setPicked({ ...picked, [category]: name })}
           />
         ))}
