@@ -1,8 +1,20 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+
 import CameraTips from "../../../../component/camera/CameraTips";
 import SpinningDiamonds from "../../../../component/design/SpinningDiamonds";
 import Image from "next/image";
 
 const CameraPage = () => {
+  const router = useRouter();
+
+  useEffect(() => {
+    const timer = setTimeout(() => router.replace("/camera/capture"), 2000);
+    return () => clearTimeout(timer);
+  }, [router]);
+
   return (
     <>
       <SpinningDiamonds sizes={[405, 444, 482]} />
