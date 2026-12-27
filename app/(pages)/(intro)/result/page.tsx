@@ -15,6 +15,7 @@ const ResultPage = () => {
   function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
+    e.target.value = "";
     setIsLoading(true);
     const reader = new FileReader();
     reader.onload = async () => {
