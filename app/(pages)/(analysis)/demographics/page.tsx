@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { sortAges, sortScores } from "@/lib/sortScores";
 import ScoreRow from "@/component/analysis/ScoreRow";
 import ScoreCircle from "@/component/analysis/ScoreCircle";
-import Link from "next/link";
+import NoData from "@/component/analysis/NoData";
 
 type Category = "race" | "age" | "gender";
 const categories: { name: Category; label: string }[] = [
@@ -39,19 +39,8 @@ const DemographicsPage = () => {
   const currentAnswer = answerFor(category);
   const currentScore = analysis?.[category][currentAnswer] ?? 0;
 
-  if (hasLooked && !analysis) {
-    return (
-      <main className="flex flex-1 flex-col relative justify-center items-center gap-4">
-        <p className="text-xl">No analysis data found. Please upload an image first.</p>
-        <Link
-          href="/result"
-          className="px-6 py-2 bg-foreground text-background rounded hover:bg-gray-800"
-        >
-          Go to Upload Page or take a Picture with your device
-        </Link>
-      </main>
-    );
-  }
+  if (hasLooked && !analysis) return <NoData />;
+
   return (
     <main className="flex flex-1 relative gap-4 px-8 pt-76 pb-28">
       <div className="flex flex-col gap-2">
