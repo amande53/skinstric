@@ -8,6 +8,8 @@ const backTo: Record<string, string> = {
   "/result": "/testing",
   "/select": "/result",
   "/demographics": "/select",
+  "/camera": "/result",
+  "/camera/capture": "/result",
 };
 
 export default function BackButton() {

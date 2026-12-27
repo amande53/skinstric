@@ -27,9 +27,11 @@ export default function PageTitle() {
 
   return (
     <div className="absolute top-21.5 left-8 flex flex-col">
-      <h1 className="uppercase font-semibold text-base leading-6 tracking-[-2%]">
-        {titles[group]}
-      </h1>
+      {titles[group] && (
+        <h1 className="uppercase font-semibold text-base leading-6 tracking-[-2%]">
+          {titles[group]}
+        </h1>
+      )}
       {heading && (
         <h2 className="mt-1.25 mb-0.75 -ml-0.75 text-[72px] leading-16 tracking-[-0.06em] uppercase">
           {heading}
