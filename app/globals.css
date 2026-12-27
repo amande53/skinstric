@@ -13,9 +13,20 @@
   --color-surface: var(--surface);
   --color-surface-hover: var(--surface-hover);
   --font-sans: var(--font-roboto);
+  --animate-pulse-grow: grow-pulse 2s ease-in-out infinite;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+@keyframes grow-pulse {
+  0%,
+  100% {
+    transform: scale(0.95);
+  }
+  40% {
+    transform: scale(1.01);
+  }
 }

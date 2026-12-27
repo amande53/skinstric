@@ -1,7 +1,7 @@
 const CapturePage = () => {
   return (
     <div>
-      <h1 className="font-display">Capture</h1>
+      <h1>Capture</h1>
     </div>
   );
 };

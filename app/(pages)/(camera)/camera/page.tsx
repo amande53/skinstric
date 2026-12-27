@@ -1,8 +1,24 @@
+import CameraTips from "../../../../component/camera/CameraTips";
+import SpinningDiamonds from "../../../../component/design/SpinningDiamonds";
+import Image from "next/image";
+
 const CameraPage = () => {
   return (
-    <div>
-      <h1 className="font-display">Camera</h1>
-    </div>
+    <>
+      <SpinningDiamonds sizes={[405, 444, 482]} />
+      <Image
+        src="/camera-icon.png"
+        width={136}
+        height={136}
+        alt=""
+        className="animate-pulse-grow"
+      />
+      <p className="absolute translate-y-22 font-semibold leading-6 uppercase tracking-[-0.02em] animate-pulse">
+        Setting up camera...
+      </p>
+
+      <CameraTips />
+    </>
   );
 };
 
