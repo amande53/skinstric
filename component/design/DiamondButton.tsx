@@ -12,12 +12,12 @@ export default function DiamondButton({ label, direction, href, onClick }: Diamo
 
   const content = (
     <>
-      <span className="text-sm leading-4 font-semibold uppercase tracking-[-0.02em] whitespace-nowrap text-[#1a1b1c]/70">
+      <span className="text-sm leading-4 font-semibold uppercase tracking-[-0.02em] whitespace-nowrap text-foreground/70">
         {label}
       </span>
       {/* This box is as wide as the turned diamond, so the gap to the words is right */}
       <div className="relative flex items-center justify-center size-11">
-        <div className="absolute size-7.75 rotate-45 border border-[#1a1b1c] duration-300 transition-transform group-hover:scale-110" />
+        <div className="absolute size-7.75 rotate-45 border border-foreground duration-300 transition-transform group-hover:scale-110" />
         <div className="duration-300 transition-transform group-hover:scale-105">
           <FaPlay className={`text-[11px] ${isLeft ? "rotate-180" : ""}`} />
         </div>
