@@ -22,9 +22,6 @@ const SelectPage = () => {
           outline={762}
         />
       </div>
-      <p className="absolute top-29.5 left-8 text-sm leading-6 uppercase">
-        A. I. has estimated the following. <br /> Fix estimated information if needed.
-      </p>
     </main>
   );
 };

@@ -34,18 +34,9 @@ const DemographicsPage = () => {
   const rows = analysis ? sortRows(analysis[category]) : [];
   const currentScore = analysis?.[category][answerFor(category)] ?? 0;
 
-  const heading = (
-    <>
-      <h2 className="absolute top-28.75 left-7.25 text-[72px] leading-16 tracking-[-0.06em] uppercase">
-        Demographics
-      </h2>
-      <p className="absolute top-47.5 left-8 text-sm leading-6 uppercase">Predicted Race & Age</p>
-    </>
-  );
   if (hasLooked && !analysis) {
     return (
       <main className="flex flex-1 flex-col relative justify-center items-center gap-4">
-        {heading}
         <p className="text-xl">No analysis data found. Please upload an image first.</p>
         <Link
           href="/result"
@@ -58,7 +49,6 @@ const DemographicsPage = () => {
   }
   return (
     <main className="flex flex-1 relative gap-4 px-8 pt-76 pb-28">
-      {heading}
       <div className="flex flex-col gap-2">
         <CategoryBox
           isSelected={category === "race"}

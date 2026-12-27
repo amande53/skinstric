@@ -5,7 +5,8 @@ import ScanOption from "@/component/intro/ScanOption";
 import { analyzeImage } from "@/lib/analyzeImage";
 import { useRouter } from "next/navigation";
 import SpinningDiamonds from "@/component/design/SpinningDiamonds";
-import LoadingDots from "../../../../component/design/LoadingDots";
+import LoadingDots from "@/component/design/LoadingDots";
+
 const ResultPage = () => {
   const fileInput = useRef<HTMLInputElement>(null);
   const router = useRouter();
