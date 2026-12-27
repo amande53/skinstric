@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import DiamondButton from "@/component/design/DiamondButton";
 import SpinningDiamonds from "@/component/design/SpinningDiamonds";
 import LoadingDots from "@/component/design/LoadingDots";
+import { sendUser } from "@/lib/sendUser";
 
 gsap.registerPlugin(useGSAP);
 
@@ -57,16 +58,7 @@ const TestingPage = () => {
     setStep("loading");
     try {
       await new Promise((resolve) => setTimeout(resolve, 1500));
-      const response = await fetch(
-        "https://us-central1-api-skinstric-ai.cloudfunctions.net/skinstricPhaseOne",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name: name.trim(), location: answer }),
-        }
-      );
-      if (!response.ok) throw new Error("Request failed");
-      console.log(await response.json());
+      await sendUser(name.trim(), answer);
       localStorage.setItem("user", JSON.stringify({ name: name.trim(), location: answer }));
       setStep("done");
     } catch {
