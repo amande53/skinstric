@@ -49,7 +49,7 @@ const DemographicsPage = () => {
         <p className="text-xl">No analysis data found. Please upload an image first.</p>
         <Link
           href="/result"
-          className="px-6 py-2 bg-[#1a1b1c] text-[#fcfcfc] rounded hover:bg-gray-800"
+          className="px-6 py-2 bg-foreground text-background rounded hover:bg-gray-800"
         >
           Go to Upload Page or take a Picture with your device
         </Link>
@@ -85,14 +85,14 @@ const DemographicsPage = () => {
           value={answerFor("gender")}
         />
       </div>
-      <div className="relative flex-1 bg-[#f3f3f4] border-t border-[#1a1b1c]">
+      <div className="relative flex-1 bg-surface border-t border-foreground">
         <p className="px-4 pt-5 text-[40px] leading-10 tracking-tighter first-letter:uppercase">
           {answerFor(category)}
           {analysis && category === "age" && " y.o."}
         </p>
         <ScoreCircle score={currentScore} />
       </div>
-      <div className="w-md shrink-0 bg-[#f3f3f4] border-t border-[#1a1b1c]">
+      <div className="w-md shrink-0 bg-surface border-t border-foreground">
         <div className="h-12 px-4 flex justify-between items-center font-medium uppercase opacity-80 tracking-[-0.02em]">
           <span>{category === "gender" ? "sex" : category}</span>
           <span>A. I. Confidence</span>

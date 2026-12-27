@@ -23,13 +23,13 @@ export default function MenuDiamond({ label, href, outline }: MenuDiamondProps) 
       {href ? (
         <Link
           href={href}
-          className={`bg-[#e1e1e2] hover:scale-105 transition-transform duration-300 ${layout} `}
+          className={`bg-surface-hover hover:scale-105 transition-transform duration-300 ${layout} `}
         >
           {content}
         </Link>
       ) : (
         <button
-          className={`bg-[#f3f3f4] cursor-not-allowed ${layout}`}
+          className={`bg-surface cursor-not-allowed ${layout}`}
           disabled
         >
           {content}

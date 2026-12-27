@@ -17,15 +17,15 @@ export default function Header() {
           Skinstric
         </Link>
         <div className="flex items-center gap-1.5 opacity-60">
-          <span className="w-1 h-4.25 border border-r-0 border-[#1a1b1c]" />
+          <span className="w-1 h-4.25 border border-r-0 border-foreground" />
           <p className="uppercase font-semibold text-sm leading-4 tracking-[-0.02em]">
             {isAnalysis ? "Analysis" : "Intro"}
           </p>
-          <span className="w-1 h-4.25 border border-l-0 border-[#1a1b1c]" />
+          <span className="w-1 h-4.25 border border-l-0 border-foreground" />
         </div>
       </div>
       {isHome && (
-        <button className="text-[10px] leading-4 font-semibold bg-[#1a1b1c] text-[#fcfcfc] tracking-[-0.02em] uppercase px-4 py-2">
+        <button className="text-[10px] leading-4 font-semibold bg-foreground text-background tracking-[-0.02em] uppercase px-4 py-2">
           enter code
         </button>
       )}
