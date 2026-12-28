@@ -15,6 +15,7 @@ export function useCamera() {
         stream = await navigator.mediaDevices.getUserMedia({ video: true });
         if (hasLeft) return stopCamera();
         if (video.current) video.current.srcObject = stream;
+        document.documentElement.classList.add("camera-on");
       } catch {
         setError("We couldn't use your camera. Please allow access and try again.");
       }
@@ -26,6 +27,7 @@ export function useCamera() {
       hasLeft = true;
       stopCamera();
       setError("");
+      document.documentElement.classList.remove("camera-on");
     };
   }, []);
 
