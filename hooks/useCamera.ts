@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useEffect, useState } from "react";
+import { useAnalyzePhoto } from "./useAnalyzePhoto";
 
 export function useCamera() {
   const video = useRef<HTMLVideoElement>(null);

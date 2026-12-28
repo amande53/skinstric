@@ -1,15 +1,20 @@
 "use client";
-import { useCamera } from "@/hooks/useCamera";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import CameraTips from "@/component/camera/CameraTips";
+import DiamondButton from "@/component/design/DiamondButton";
+import LoadingDots from "@/component/design/LoadingDots";
+import { useAnalyzePhoto } from "@/hooks/useAnalyzePhoto";
+import { useCamera } from "@/hooks/useCamera";
 import { takePicture } from "@/lib/takePicture";
-import { useEffect, useState } from "react";
-import DiamondButton from "../../../../../component/design/DiamondButton";
 
 const CapturePage = () => {
   const { video, error } = useCamera();
+  const { analyzePhoto, isLoading, error: sendError } = useAnalyzePhoto();
   const [photo, setPhoto] = useState<string>("");
 
+  // Forget the photo when they leave
   useEffect(() => {
     return () => setPhoto("");
   }, []);
@@ -23,6 +28,7 @@ const CapturePage = () => {
         className="absolute inset-0 w-full h-full object-cover"
         ref={video}
       ></video>
+
       {photo && (
         <Image
           src={photo}
@@ -32,16 +38,24 @@ const CapturePage = () => {
           className="object-cover"
         />
       )}
+
       {error && <p className="relative">{error}</p>}
-      {photo ? (
+      {sendError && <p className="relative">{sendError}</p>}
+
+      {isLoading && (
+        <div className="relative flex flex-col items-center">
+          <p className="text-xl animate-pulse">Analyzing image...</p>
+          <LoadingDots />
+        </div>
+      )}
+
+      {photo && !isLoading && (
         <>
           <p className="absolute top-[26.5%] text-sm leading-6 uppercase">Great shot!</p>
           <button
             type="button"
             className="absolute right-8 top-1/2 -translate-y-1/2 flex items-center gap-4"
-            onClick={() => {
-              setPhoto("");
-            }}
+            onClick={() => setPhoto("")}
           >
             <span className="text-sm leading-4 font-semibold uppercase tracking-[-0.02em] opacity-70">
               Retake Picture
@@ -58,17 +72,17 @@ const CapturePage = () => {
             <DiamondButton
               label="Proceed"
               direction="right"
-              onClick={() => {}}
+              onClick={() => analyzePhoto(photo)}
             />
           </div>
         </>
-      ) : (
+      )}
+
+      {!photo && (
         <button
           type="button"
           className="absolute right-8 top-1/2 -translate-y-1/2 flex items-center gap-4"
-          onClick={() => {
-            setPhoto(takePicture(video.current));
-          }}
+          onClick={() => setPhoto(takePicture(video.current))}
         >
           <span className="text-sm leading-4 font-semibold uppercase tracking-[-0.02em] opacity-70">
             Take Picture
@@ -82,6 +96,7 @@ const CapturePage = () => {
           />
         </button>
       )}
+
       <CameraTips />
     </>
   );
