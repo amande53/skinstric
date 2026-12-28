@@ -1,44 +1,24 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import ScanOption from "@/component/intro/ScanOption";
-import { analyzeImage } from "@/lib/analyzeImage";
-import { useRouter } from "next/navigation";
 import SpinningDiamonds from "@/component/design/SpinningDiamonds";
 import LoadingDots from "@/component/design/LoadingDots";
+import { useAnalyzePhoto } from "@/hooks/useAnalyzePhoto";
 
 const ResultPage = () => {
   const fileInput = useRef<HTMLInputElement>(null);
-  const router = useRouter();
-  const [error, setError] = useState<string>("");
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const { analyzePhoto, isLoading, error } = useAnalyzePhoto();
 
   function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
     e.target.value = "";
-    setIsLoading(true);
     const reader = new FileReader();
-    reader.onload = async () => {
-      const base64 = String(reader.result).split(",")[1];
-      try {
-        setError("");
-        const analysis = await analyzeImage(base64);
-        localStorage.setItem("analysis", JSON.stringify(analysis));
-        router.push("/select");
-      } catch {
-        setError("Something went wrong. Please try another photo.");
-        setIsLoading(false);
-      }
-    };
+    reader.onload = () => analyzePhoto(String(reader.result));
     reader.readAsDataURL(file);
   }
 
-  useEffect(() => {
-    return () => {
-      setIsLoading(false);
-    };
-  }, []);
   return (
     <main className="flex flex-1 relative overflow-hidden">
       {isLoading && (
