@@ -6,13 +6,22 @@ interface DiamondButtonProps {
   direction: "right" | "left";
   href?: string;
   onClick?: () => void;
+  className?: string; // extra styles for the words
 }
-export default function DiamondButton({ label, direction, href, onClick }: DiamondButtonProps) {
+export default function DiamondButton({
+  label,
+  direction,
+  href,
+  onClick,
+  className = "",
+}: DiamondButtonProps) {
   const isLeft = "left" === direction;
 
   const content = (
     <>
-      <span className="text-sm leading-4 font-semibold uppercase tracking-[-0.02em] whitespace-nowrap text-foreground/70">
+      <span
+        className={`text-sm leading-4 font-semibold uppercase tracking-[-0.02em] whitespace-nowrap text-foreground/70 ${className}`}
+      >
         {label}
       </span>
       {/* This box is as wide as the turned diamond, so the gap to the words is right */}

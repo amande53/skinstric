@@ -20,11 +20,12 @@ export default function Home() {
         a highly-personalised routine tailored to <br />
         what your skin needs.
       </p>
-      <div className="scale-75 lg:hidden">
+      <div className="scale-[0.57] sm:scale-[0.77] lg:hidden">
         <DiamondButton
           href="/testing"
           direction="right"
           label="Enter Experience"
+          className="text-base! font-bold! tracking-normal! text-foreground!"
         />
       </div>
       <DottedDiamond
