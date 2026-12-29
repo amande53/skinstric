@@ -23,11 +23,12 @@ export default function ProceedButton() {
   return (
     <div
       ref={button}
-      className="opacity-0 absolute bottom-9 right-8"
+      className="opacity-0 absolute bottom-[16%] right-13 md:bottom-9 md:right-8"
     >
       <DiamondButton
         direction="right"
         label="Proceed"
+        shortLabel="Proceed"
         href="/result"
       />
     </div>

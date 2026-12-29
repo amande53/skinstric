@@ -3,9 +3,9 @@
 import { usePathname } from "next/navigation";
 import DiamondButton from "../design/DiamondButton";
 
-const forwardTo: Record<string, { label: string; href: string }> = {
-  "/select": { label: "Get Summary", href: "/demographics" },
-  "/demographics": { label: "Home", href: "/" },
+const forwardTo: Record<string, { label: string; shortLabel: string; href: string }> = {
+  "/select": { label: "Get Summary", shortLabel: "Sum", href: "/demographics" },
+  "/demographics": { label: "Home", shortLabel: "Home", href: "/" },
 };
 
 export default function ForwardButton() {
@@ -13,10 +13,11 @@ export default function ForwardButton() {
   const next = forwardTo[pathName];
   if (!next) return null;
   return (
-    <div className="absolute bottom-9 right-8">
+    <div className="absolute bottom-[16%] right-13 md:bottom-9 md:right-8">
       <DiamondButton
         direction="right"
         label={next.label}
+        shortLabel={next.shortLabel}
         href={next.href}
       />
     </div>

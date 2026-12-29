@@ -25,15 +25,17 @@ export default function PageTitle() {
   const [group, page] = useSelectedLayoutSegments();
   const { heading, subtitle } = details[page] ?? {};
 
+  const isIntro = group === "(intro)";
+
   return (
-    <div className="absolute top-21.5 left-8 flex flex-col">
+    <div className={`absolute left-8 md:top-21.5 flex flex-col ${isIntro ? "top-21" : "top-15"}`}>
       {titles[group] && (
-        <h1 className="uppercase font-semibold text-base leading-6 tracking-[-2%]">
+        <h1 className={`uppercase font-semibold leading-6 md:text-base tracking-[-2%] ${isIntro ? "text-xs" : "text-base"}`}>
           {titles[group]}
         </h1>
       )}
       {heading && (
-        <h2 className="mt-1.25 mb-0.75 -ml-0.75 text-[72px] leading-16 tracking-[-0.06em] uppercase">
+        <h2 className="mt-1.25 mb-0.75 -ml-0.75 text-[40px] leading-10 md:text-[72px] md:leading-16 tracking-[-0.06em] uppercase">
           {heading}
         </h2>
       )}

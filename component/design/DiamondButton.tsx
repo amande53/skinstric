@@ -7,6 +7,7 @@ interface DiamondButtonProps {
   href?: string;
   onClick?: () => void;
   className?: string; // extra styles for the words
+  shortLabel?: string; // phones show this word inside a bigger diamond
 }
 export default function DiamondButton({
   label,
@@ -14,6 +15,7 @@ export default function DiamondButton({
   href,
   onClick,
   className = "",
+  shortLabel,
 }: DiamondButtonProps) {
   const isLeft = "left" === direction;
 
@@ -35,17 +37,36 @@ export default function DiamondButton({
   );
 
   // "group" lets the diamond react when any part of the button is hovered
-  const layout = `group flex justify-center items-center gap-4 ${isLeft ? "flex-row-reverse" : ""}`;
+  const layout = `group flex justify-center items-center gap-4 ${isLeft ? "flex-row-reverse" : ""} ${shortLabel ? "max-md:hidden" : ""}`;
+  const phoneLayout =
+    "md:hidden relative flex justify-center items-center size-12 text-xs font-semibold uppercase";
+  const phoneContent = (
+    <>
+      <span className="absolute inset-0 rotate-45 border border-foreground" />
+      <span className="relative">{shortLabel}</span>
+    </>
+  );
 
   if (href)
     return (
-      <Link
-        href={href}
-        onClick={onClick}
-        className={layout}
-      >
-        {content}
-      </Link>
+      <>
+        <Link
+          href={href}
+          onClick={onClick}
+          className={layout}
+        >
+          {content}
+        </Link>
+        {shortLabel && (
+          <Link
+            href={href}
+            onClick={onClick}
+            className={phoneLayout}
+          >
+            {phoneContent}
+          </Link>
+        )}
+      </>
     );
   return (
     <button
