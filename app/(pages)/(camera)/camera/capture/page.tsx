@@ -29,7 +29,7 @@ const CapturePage = () => {
         autoPlay
         playsInline
         muted
-        className="absolute inset-0 w-full h-full object-cover"
+        className={`absolute inset-0 w-full h-full object-cover ${error ? "hidden" : ""}`}
         ref={video}
       ></video>
 
@@ -43,7 +43,7 @@ const CapturePage = () => {
         />
       )}
 
-      {error && <p className="relative">{error}</p>}
+      {error && <p className="relative px-8 text-center">{error}</p>}
 
       {isLoading && (
         <div className="relative flex flex-col items-center p-6 rounded-lg shadow-lg bg-background opacity-50 text-foreground [--foreground:#1a1b1c]">
@@ -102,7 +102,7 @@ const CapturePage = () => {
         </>
       )}
 
-      {!photo && (
+      {!photo && !error && (
         <button
           type="button"
           aria-label="Take Picture"
@@ -122,7 +122,9 @@ const CapturePage = () => {
         </button>
       )}
 
-      <CameraTips className={`bottom-[9%] md:bottom-[16%] ${photo ? "max-lg:hidden" : ""}`} />
+      {!error && (
+        <CameraTips className={`bottom-[9%] md:bottom-[16%] ${photo ? "max-lg:hidden" : ""}`} />
+      )}
     </>
   );
 };
