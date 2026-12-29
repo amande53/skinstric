@@ -56,7 +56,7 @@ const TestingPage = () => {
   }, []);
 
   return (
-    <main className="flex flex-1 justify-center items-center relative overflow-hidden">
+    <main className="flex flex-1 justify-center items-center relative overflow-hidden pb-16 md:pb-0">
       {step === "done" && <ProceedButton />}
       <SpinningDiamonds sizes={sizes} />
 
@@ -80,7 +80,7 @@ const TestingPage = () => {
               }
             }}
             placeholder={onName ? "Introduce Yourself" : "Where are you from?"}
-            className="text-[40px] md:text-[60px] placeholder-foreground/50 text-center tracking-[-0.07em] leading-16 mt-0.5 h-16.25 border-b field-sizing-content min-w-16 max-w-[90vw] outline-none"
+            className="text-[min(10.5vw,60px)] md:text-[60px] placeholder-foreground/50 text-center tracking-[-0.07em] leading-16 mt-0.5 h-16.25 border-b w-[85vw] md:w-auto field-sizing-content min-w-16 max-w-[90vw] outline-none"
           />
           <p className="absolute top-full mt-3 text-red-500 text-sm w-max max-w-[90vw] text-center">
             {error}
