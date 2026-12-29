@@ -17,19 +17,22 @@ const CameraPage = () => {
 
   return (
     <>
-      <SpinningDiamonds sizes={[405, 444, 482]} />
-      <Image
-        src="/camera-icon.png"
-        width={136}
-        height={136}
-        alt=""
-        className="animate-pulse-grow"
-      />
-      <p className="absolute translate-y-22 font-semibold leading-6 uppercase tracking-[-0.02em] animate-pulse">
-        Setting up camera...
-      </p>
+      {/* On phones this box is shorter, so everything sits higher up */}
+      <div className="absolute inset-0 bottom-[26%] md:bottom-0 flex justify-center items-center">
+        <SpinningDiamonds sizes={[405, 444, 482]} />
+        <Image
+          src="/camera-icon.png"
+          width={136}
+          height={136}
+          alt=""
+          className="size-25 md:size-34 animate-pulse-grow"
+        />
+        <p className="absolute translate-y-22 text-sm md:text-base font-semibold leading-6 uppercase tracking-[-0.02em] animate-pulse">
+          Setting up camera...
+        </p>
+      </div>
 
-      <CameraTips />
+      <CameraTips className="top-[51%] md:top-auto" />
     </>
   );
 };

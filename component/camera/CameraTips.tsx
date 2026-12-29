@@ -1,10 +1,16 @@
 const tips = ["Neutral Expression", "Frontal Pose", "Adequate Lighting"];
 
-export default function CameraTips() {
+interface CameraTipsProps {
+  className?: string; // where the tips sit on phones
+}
+
+export default function CameraTips({ className = "" }: CameraTipsProps) {
   return (
-    <div className="absolute bottom-10.5 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 text-sm leading-6 uppercase whitespace-nowrap">
+    <div
+      className={`absolute left-1/2 -translate-x-1/2 max-md:w-full px-2 md:px-0 md:bottom-10.5 flex flex-col items-center gap-4 text-xs md:text-sm leading-6 uppercase md:whitespace-nowrap ${className}`}
+    >
       <p>To get better results make sure to have</p>
-      <div className="flex gap-8">
+      <div className="flex gap-4 md:gap-8">
         {tips.map((tip) => (
           <p
             key={tip}
