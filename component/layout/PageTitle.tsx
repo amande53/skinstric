@@ -30,7 +30,7 @@ export default function PageTitle() {
   return (
     <div className={`absolute left-8 md:top-21.5 flex flex-col ${isIntro ? "top-21" : "top-15"}`}>
       {titles[group] && (
-        <h1 className={`uppercase font-semibold leading-6 md:text-base tracking-[-2%] ${isIntro ? "text-xs" : "text-base"}`}>
+        <h1 className={`uppercase font-semibold leading-6 tracking-[-2%] ${isIntro ? "text-xs md:text-sm lg:text-base" : "text-base"}`}>
           {titles[group]}
         </h1>
       )}

@@ -63,7 +63,7 @@ const DemographicsPage = () => {
         </p>
         <ScoreCircle score={currentScore} />
       </div>
-      <div className="w-full md:w-64 lg:w-md shrink-0 bg-surface border-t border-foreground">
+      <div className="w-full md:w-60 lg:w-md shrink-0 bg-surface border-t border-foreground">
         <div className="h-12 px-4 flex justify-between items-center font-medium uppercase opacity-80 tracking-[-0.02em]">
           <span>{category === "gender" ? "sex" : category}</span>
           <span>A. I. Confidence</span>

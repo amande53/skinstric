@@ -17,8 +17,8 @@ const CameraPage = () => {
 
   return (
     <>
-      {/* On phones this box is shorter, so everything sits higher up */}
-      <div className="absolute inset-0 bottom-[26%] md:bottom-0 flex justify-center items-center">
+      {/* On phones and tablets this box is shorter, so everything sits higher up */}
+      <div className="absolute inset-0 bottom-[26%] md:bottom-[6%] lg:bottom-0 flex justify-center items-center">
         <SpinningDiamonds sizes={[405, 444, 482]} />
         <Image
           src="/camera-icon.png"
@@ -32,7 +32,7 @@ const CameraPage = () => {
         </p>
       </div>
 
-      <CameraTips className="top-[51%] md:top-auto" />
+      <CameraTips className="top-[51%] md:top-[70%] lg:top-auto" />
     </>
   );
 };

@@ -4,7 +4,7 @@ interface ScoreCircleProps {
 
 export default function ScoreCircle({ score }: ScoreCircleProps) {
   return (
-    <div className="relative mx-auto my-6 w-4/5 max-w-96 aspect-square md:absolute md:right-4 md:bottom-6 md:m-0 md:w-[calc(100%-2rem)] flex justify-center items-center">
+    <div className="relative mx-auto my-6 w-4/5 max-w-96 aspect-square md:absolute md:right-4 md:bottom-6 md:m-0 md:w-[calc(100%-2rem)] md:max-h-[calc(100%-6.5rem)] flex justify-center items-center">
       <svg
         viewBox="0 0 384 384"
         className="absolute inset-0 -rotate-90 size-full"

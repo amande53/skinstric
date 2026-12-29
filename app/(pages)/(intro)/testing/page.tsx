@@ -56,7 +56,7 @@ const TestingPage = () => {
   }, []);
 
   return (
-    <main className="flex flex-1 justify-center items-center relative overflow-hidden pb-16 md:pb-0">
+    <main className="flex flex-1 justify-center items-center relative overflow-hidden pb-16 md:pb-22 lg:pb-0">
       {step === "done" && <ProceedButton />}
       <SpinningDiamonds sizes={sizes} />
 

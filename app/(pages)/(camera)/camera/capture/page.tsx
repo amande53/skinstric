@@ -59,7 +59,7 @@ const CapturePage = () => {
           <p className="absolute top-[26.5%] text-sm leading-6 uppercase">Great shot!</p>
           <button
             type="button"
-            className="hidden md:flex absolute right-8 top-1/2 -translate-y-1/2 items-center gap-4"
+            className="hidden lg:flex absolute right-8 top-1/2 -translate-y-1/2 items-center gap-4"
             onClick={retake}
           >
             <span className="text-sm leading-4 font-semibold uppercase tracking-[-0.02em] opacity-70">
@@ -73,7 +73,7 @@ const CapturePage = () => {
               className="transition-transform duration-300 ease-in-out hover:scale-105"
             />
           </button>
-          <div className="hidden md:block absolute bottom-9 right-8">
+          <div className="hidden lg:block absolute bottom-9 right-8">
             <DiamondButton
               label="Proceed"
               direction="right"
@@ -81,8 +81,8 @@ const CapturePage = () => {
             />
           </div>
 
-          {/* Phones get two buttons side by side instead */}
-          <div className="md:hidden absolute bottom-[16.5%] flex flex-col items-center gap-5">
+          {/* Phones and tablets get two buttons side by side instead */}
+          <div className="lg:hidden absolute bottom-[16.5%] md:bottom-[7%] flex flex-col items-center gap-5">
             <p className="text-lg leading-7 font-semibold">Preview</p>
             <div className="flex gap-6 text-sm leading-5">
               <button
@@ -124,7 +124,7 @@ const CapturePage = () => {
         </button>
       )}
 
-      <CameraTips className={`bottom-[9%] ${photo ? "max-md:hidden" : ""}`} />
+      <CameraTips className={`bottom-[9%] md:bottom-[16%] ${photo ? "max-lg:hidden" : ""}`} />
     </>
   );
 };
