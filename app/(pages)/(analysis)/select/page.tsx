@@ -2,7 +2,7 @@ import MenuDiamond from "@/component/design/MenuDiamond";
 
 const SelectPage = () => {
   return (
-    <main className="flex flex-1 relative overflow-hidden justify-center items-center">
+    <main className="flex flex-1 relative overflow-hidden justify-center items-center max-md:[@media(max-height:700px)]:pt-14 md:pb-17.5 lg:pb-0">
       <div className="grid grid-cols-2 gap-1.5 rotate-45">
         <MenuDiamond
           label="Demographics"

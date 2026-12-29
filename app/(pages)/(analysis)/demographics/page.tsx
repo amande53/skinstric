@@ -42,7 +42,7 @@ const DemographicsPage = () => {
   if (hasLooked && !analysis) return <NoData />;
 
   return (
-    <main className="flex flex-1 relative gap-4 px-8 pt-76 pb-28">
+    <main className="flex flex-1 flex-col md:flex-row relative gap-4 px-8 pt-56 md:pt-76 pb-40 md:pb-28">
       <div className="flex flex-col gap-2">
         {categories.map(({ name, label }) => (
           <CategoryBox
@@ -63,7 +63,7 @@ const DemographicsPage = () => {
         </p>
         <ScoreCircle score={currentScore} />
       </div>
-      <div className="w-md shrink-0 bg-surface border-t border-foreground">
+      <div className="w-full md:w-60 lg:w-md shrink-0 bg-surface border-t border-foreground">
         <div className="h-12 px-4 flex justify-between items-center font-medium uppercase opacity-80 tracking-[-0.02em]">
           <span>{category === "gender" ? "sex" : category}</span>
           <span>A. I. Confidence</span>
@@ -78,9 +78,11 @@ const DemographicsPage = () => {
           />
         ))}
       </div>
-      <p className="absolute bottom-10.5 left-1/2 -translate-x-1/2 text-[#a0a4ab] leading-6 tracking-[-0.02em] whitespace-nowrap">
+      <p className="absolute bottom-28 md:bottom-10.5 left-1/2 -translate-x-1/2 text-sm md:text-base text-[#a0a4ab] leading-6 tracking-[-0.02em] whitespace-nowrap">
         If A.I. estimate is wrong, select the correct one.
       </p>
+      {/* On phones, Back and Home sit on this bar so the page can scroll behind them */}
+      <div className="md:hidden fixed inset-x-0 bottom-0 h-24 bg-background" />
     </main>
   );
 };

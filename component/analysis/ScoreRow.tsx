@@ -8,7 +8,7 @@ export default function ScoreRow({ label, score, isSelected, onClick }: ScoreRow
   return (
     <button
       onClick={onClick}
-      className={`w-full h-12 px-4 flex items-center gap-3 capitalize tracking-[-0.02em] ${isSelected ? "bg-foreground text-background" : "hover:bg-surface-hover"}`}
+      className={`w-full h-12 px-4 flex items-center gap-3 md:text-sm lg:text-base whitespace-nowrap capitalize tracking-[-0.02em] ${isSelected ? "bg-foreground text-background" : "hover:bg-surface-hover"}`}
     >
       <span
         className={`size-2 mx-0.5 rotate-45 border border-current ${isSelected ? "bg-current" : ""}`}

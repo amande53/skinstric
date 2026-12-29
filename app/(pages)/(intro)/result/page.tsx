@@ -1,46 +1,34 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import ScanOption from "@/component/intro/ScanOption";
-import { analyzeImage } from "@/lib/analyzeImage";
-import { useRouter } from "next/navigation";
 import SpinningDiamonds from "@/component/design/SpinningDiamonds";
 import LoadingDots from "@/component/design/LoadingDots";
+import { useAnalyzePhoto } from "@/hooks/useAnalyzePhoto";
+import CameraPopup from "@/component/intro/CameraPopup";
+import Image from "next/image";
 
 const ResultPage = () => {
   const fileInput = useRef<HTMLInputElement>(null);
-  const router = useRouter();
-  const [error, setError] = useState<string>("");
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const { analyzePhoto, isLoading } = useAnalyzePhoto();
+  const [isAsking, setIsAsking] = useState<boolean>(false);
+  const [photo, setPhoto] = useState<string>("");
 
   function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
     e.target.value = "";
-    setIsLoading(true);
     const reader = new FileReader();
-    reader.onload = async () => {
-      const base64 = String(reader.result).split(",")[1];
-      try {
-        setError("");
-        const analysis = await analyzeImage(base64);
-        localStorage.setItem("analysis", JSON.stringify(analysis));
-        router.push("/select");
-      } catch {
-        setError("Something went wrong. Please try another photo.");
-        setIsLoading(false);
-      }
+    reader.onload = () => {
+      const picked = String(reader.result);
+      setPhoto(picked);
+      analyzePhoto(picked);
     };
     reader.readAsDataURL(file);
   }
 
-  useEffect(() => {
-    return () => {
-      setIsLoading(false);
-    };
-  }, []);
   return (
-    <main className="flex flex-1 relative overflow-hidden">
+    <main className="flex flex-col flex-1 relative overflow-hidden pt-[16dvh] pb-[26dvh] md:flex-row md:p-0">
       {isLoading && (
         <div className="absolute inset-0 z-10 bg-background flex flex-col justify-center items-center">
           <SpinningDiamonds
@@ -49,6 +37,17 @@ const ResultPage = () => {
           />
           <p className="text-base font-semibold uppercase">Preparing your analysis...</p>
           <LoadingDots />
+          <div className="absolute top-21.5 right-8">
+            <p className="mb-2 text-xs md:text-sm">Preview</p>
+            <Image
+              src={photo}
+              alt="your photo"
+              width={128}
+              height={128}
+              unoptimized
+              className="size-24 md:size-32 object-cover border border-foreground/20"
+            />
+          </div>
         </div>
       )}
       <input
@@ -62,6 +61,9 @@ const ResultPage = () => {
         label="to Scan Your Face "
         icon="/camera-icon.png"
         corner="top-right"
+        onClick={() => {
+          setIsAsking(true);
+        }}
       />
       <ScanOption
         label="access Gallery "
@@ -70,8 +72,9 @@ const ResultPage = () => {
         onClick={() => {
           fileInput.current?.click();
         }}
+        isFaded={isAsking}
       />
-      <p className="absolute bottom-9 left-1/2 -translate-x-1/2 text-red-500 text-sm">{error}</p>
+      {isAsking && <CameraPopup onClose={() => setIsAsking(false)} />}
     </main>
   );
 };
