@@ -5,14 +5,17 @@ interface ScanOptionProps {
   icon: string;
   corner: "top-right" | "bottom-left";
   onClick?: () => void;
+  isFaded?: boolean;
 }
 
-export default function ScanOption({ label, icon, corner, onClick }: ScanOptionProps) {
+export default function ScanOption({ label, icon, corner, onClick, isFaded }: ScanOptionProps) {
   const sizes: [number, number, number] = [405, 444, 482];
   const isTop = "top-right" === corner;
 
   return (
-    <div className="flex flex-1 justify-center items-center relative">
+    <div
+      className={`flex flex-1 justify-center items-center relative transition-opacity duration-300 ${isFaded ? "opacity-50" : ""}`}
+    >
       <SpinningDiamonds sizes={sizes} />
       <div className="relative">
         <button

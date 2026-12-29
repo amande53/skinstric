@@ -1,14 +1,16 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import ScanOption from "@/component/intro/ScanOption";
 import SpinningDiamonds from "@/component/design/SpinningDiamonds";
 import LoadingDots from "@/component/design/LoadingDots";
 import { useAnalyzePhoto } from "@/hooks/useAnalyzePhoto";
+import CameraPopup from "@/component/intro/CameraPopup";
 
 const ResultPage = () => {
   const fileInput = useRef<HTMLInputElement>(null);
   const { analyzePhoto, isLoading, error } = useAnalyzePhoto();
+  const [isAsking, setIsAsking] = useState<boolean>(false);
 
   function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -42,6 +44,9 @@ const ResultPage = () => {
         label="to Scan Your Face "
         icon="/camera-icon.png"
         corner="top-right"
+        onClick={() => {
+          setIsAsking(true);
+        }}
       />
       <ScanOption
         label="access Gallery "
@@ -50,7 +55,9 @@ const ResultPage = () => {
         onClick={() => {
           fileInput.current?.click();
         }}
+        isFaded={isAsking}
       />
+      {isAsking && <CameraPopup onClose={() => setIsAsking(false)} />}
       <p className="absolute bottom-9 left-1/2 -translate-x-1/2 text-red-500 text-sm">{error}</p>
     </main>
   );
