@@ -11,7 +11,7 @@ import { takePicture } from "@/lib/takePicture";
 
 const CapturePage = () => {
   const { video, error } = useCamera();
-  const { analyzePhoto, isLoading, error: sendError, clearError } = useAnalyzePhoto();
+  const { analyzePhoto, isLoading } = useAnalyzePhoto();
   const [photo, setPhoto] = useState<string>("");
 
   // Forget the photo when they leave
@@ -21,7 +21,6 @@ const CapturePage = () => {
 
   function retake() {
     setPhoto("");
-    clearError();
   }
 
   return (
@@ -45,7 +44,6 @@ const CapturePage = () => {
       )}
 
       {error && <p className="relative">{error}</p>}
-      {sendError && <p className="relative">{sendError}</p>}
 
       {isLoading && (
         <div className="relative flex flex-col items-center p-6 rounded-lg shadow-lg bg-background opacity-50 text-foreground [--foreground:#1a1b1c]">

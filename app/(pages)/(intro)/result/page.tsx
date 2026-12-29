@@ -6,18 +6,24 @@ import SpinningDiamonds from "@/component/design/SpinningDiamonds";
 import LoadingDots from "@/component/design/LoadingDots";
 import { useAnalyzePhoto } from "@/hooks/useAnalyzePhoto";
 import CameraPopup from "@/component/intro/CameraPopup";
+import Image from "next/image";
 
 const ResultPage = () => {
   const fileInput = useRef<HTMLInputElement>(null);
-  const { analyzePhoto, isLoading, error } = useAnalyzePhoto();
+  const { analyzePhoto, isLoading } = useAnalyzePhoto();
   const [isAsking, setIsAsking] = useState<boolean>(false);
+  const [photo, setPhoto] = useState<string>("");
 
   function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
     e.target.value = "";
     const reader = new FileReader();
-    reader.onload = () => analyzePhoto(String(reader.result));
+    reader.onload = () => {
+      const picked = String(reader.result);
+      setPhoto(picked);
+      analyzePhoto(picked);
+    };
     reader.readAsDataURL(file);
   }
 
@@ -31,6 +37,17 @@ const ResultPage = () => {
           />
           <p className="text-base font-semibold uppercase">Preparing your analysis...</p>
           <LoadingDots />
+          <div className="absolute top-21.5 right-8">
+            <p className="mb-2 text-xs md:text-sm">Preview</p>
+            <Image
+              src={photo}
+              alt="your photo"
+              width={128}
+              height={128}
+              unoptimized
+              className="size-24 md:size-32 object-cover border border-foreground/20"
+            />
+          </div>
         </div>
       )}
       <input
@@ -58,7 +75,6 @@ const ResultPage = () => {
         isFaded={isAsking}
       />
       {isAsking && <CameraPopup onClose={() => setIsAsking(false)} />}
-      <p className="absolute bottom-6 md:bottom-9 left-1/2 -translate-x-1/2 w-max max-w-[90vw] text-center text-red-500 text-sm">{error}</p>
     </main>
   );
 };
