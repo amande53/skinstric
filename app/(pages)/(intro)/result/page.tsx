@@ -22,7 +22,7 @@ const ResultPage = () => {
   }
 
   return (
-    <main className="flex flex-1 relative overflow-hidden">
+    <main className="flex flex-col flex-1 relative overflow-hidden pt-[16dvh] pb-[26dvh] md:flex-row md:p-0">
       {isLoading && (
         <div className="absolute inset-0 z-10 bg-background flex flex-col justify-center items-center">
           <SpinningDiamonds
@@ -58,7 +58,7 @@ const ResultPage = () => {
         isFaded={isAsking}
       />
       {isAsking && <CameraPopup onClose={() => setIsAsking(false)} />}
-      <p className="absolute bottom-9 left-1/2 -translate-x-1/2 text-red-500 text-sm">{error}</p>
+      <p className="absolute bottom-6 md:bottom-9 left-1/2 -translate-x-1/2 w-max max-w-[90vw] text-center text-red-500 text-sm">{error}</p>
     </main>
   );
 };

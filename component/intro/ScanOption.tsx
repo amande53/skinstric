@@ -29,6 +29,7 @@ export default function ScanOption({ label, icon, corner, onClick, isFaded }: Sc
             alt=""
             width={136}
             height={136}
+            className="size-25 md:size-34"
           />
         </button>
         <Image
@@ -36,10 +37,10 @@ export default function ScanOption({ label, icon, corner, onClick, isFaded }: Sc
           alt=""
           width={66}
           height={59}
-          className={`absolute max-w-none ${isTop ? "left-27 -top-7.5" : "right-27 -bottom-7.5 rotate-180"}`}
+          className={`hidden md:block absolute max-w-none ${isTop ? "left-27 -top-7.5" : "right-27 -bottom-7.5 rotate-180"}`}
         />
         <p
-          className={`absolute text-sm uppercase whitespace-nowrap leading-6 ${isTop ? "left-45  -top-12 " : "right-45 -bottom-16 text-right"}`}
+          className={`absolute top-full left-1/2 -translate-x-1/2 mt-4 text-xs md:mt-0 md:translate-x-0 md:text-sm uppercase whitespace-nowrap leading-6 ${isTop ? "md:left-45 md:-top-12" : "text-right md:top-auto md:left-auto md:right-45 md:-bottom-16"}`}
         >
           Allow A.I. <br /> {label}
         </p>
