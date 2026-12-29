@@ -14,7 +14,7 @@ export default function ForwardButton() {
   if (!next) return null;
   return (
     <div
-      className={`absolute right-13 md:bottom-9 md:right-8 ${pathName === "/demographics" ? "bottom-9" : "bottom-[16%]"}`}
+      className={`absolute right-13 md:bottom-9 md:right-8 ${pathName === "/demographics" ? "max-md:fixed bottom-6" : "bottom-[16%]"}`}
     >
       <DiamondButton
         direction="right"

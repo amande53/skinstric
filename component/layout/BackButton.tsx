@@ -12,17 +12,17 @@ const backTo: Record<string, string> = {
   "/camera/capture": "/result",
 };
 
-// How high Back sits on phones, for the pages that need something different
-const phoneBottoms: Record<string, string> = {
+// Where Back sits on phones, for the pages that need something different
+const phoneSpots: Record<string, string> = {
   "/camera/capture": "bottom-[25%]", // above the camera tips
-  "/demographics": "bottom-9", // the end of a long page
+  "/demographics": "max-md:fixed bottom-6", // stays on screen while the page scrolls
 };
 
 export default function BackButton() {
   const pathName = usePathname();
-  const phoneBottom = phoneBottoms[pathName] ?? "bottom-[16%]";
+  const phoneSpot = phoneSpots[pathName] ?? "bottom-[16%]";
   return (
-    <div className={`absolute left-13 md:left-8 md:bottom-9 ${phoneBottom}`}>
+    <div className={`absolute left-13 md:left-8 md:bottom-9 ${phoneSpot}`}>
       <DiamondButton
         direction="left"
         label="Back"
