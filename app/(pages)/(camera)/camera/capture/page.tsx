@@ -11,7 +11,7 @@ import { takePicture } from "@/lib/takePicture";
 
 const CapturePage = () => {
   const { video, error } = useCamera();
-  const { analyzePhoto, isLoading, error: sendError } = useAnalyzePhoto();
+  const { analyzePhoto, isLoading, error: sendError, clearError } = useAnalyzePhoto();
   const [photo, setPhoto] = useState<string>("");
 
   // Forget the photo when they leave
@@ -55,7 +55,10 @@ const CapturePage = () => {
           <button
             type="button"
             className="absolute right-8 top-1/2 -translate-y-1/2 flex items-center gap-4"
-            onClick={() => setPhoto("")}
+            onClick={() => {
+              setPhoto("");
+              clearError();
+            }}
           >
             <span className="text-sm leading-4 font-semibold uppercase tracking-[-0.02em] opacity-70">
               Retake Picture

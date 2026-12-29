@@ -28,5 +28,5 @@ export function useAnalyzePhoto() {
     }
   }
 
-  return { analyzePhoto, isLoading, error };
+  return { analyzePhoto, isLoading, error, clearError: () => setError("") };
 }
