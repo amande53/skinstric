@@ -12,10 +12,15 @@ const backTo: Record<string, string> = {
   "/camera/capture": "/result",
 };
 
+// How high Back sits on phones, for the pages that need something different
+const phoneBottoms: Record<string, string> = {
+  "/camera/capture": "bottom-[25%]", // above the camera tips
+  "/demographics": "bottom-9", // the end of a long page
+};
+
 export default function BackButton() {
   const pathName = usePathname();
-  // The live camera has tips at the bottom on phones, so Back sits above them
-  const phoneBottom = pathName === "/camera/capture" ? "bottom-[25%]" : "bottom-[16%]";
+  const phoneBottom = phoneBottoms[pathName] ?? "bottom-[16%]";
   return (
     <div className={`absolute left-13 md:left-8 md:bottom-9 ${phoneBottom}`}>
       <DiamondButton

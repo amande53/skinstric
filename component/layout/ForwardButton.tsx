@@ -13,7 +13,9 @@ export default function ForwardButton() {
   const next = forwardTo[pathName];
   if (!next) return null;
   return (
-    <div className="absolute bottom-[16%] right-13 md:bottom-9 md:right-8">
+    <div
+      className={`absolute right-13 md:bottom-9 md:right-8 ${pathName === "/demographics" ? "bottom-9" : "bottom-[16%]"}`}
+    >
       <DiamondButton
         direction="right"
         label={next.label}
