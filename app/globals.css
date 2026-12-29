@@ -12,7 +12,7 @@
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-surface-hover: var(--surface-hover);
-  --font-sans: var(--font-roboto);
+  --font-sans: var(--font-dmSans);
   --animate-pulse-grow: grow-pulse 2s ease-in-out infinite;
 }
 
