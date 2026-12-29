@@ -10,24 +10,39 @@ export default function Home() {
   return (
     <main
       ref={container}
-      className="flex flex-1 justify-center items-center relative overflow-hidden"
+      className="flex flex-1 flex-col justify-center items-center relative overflow-hidden"
     >
-      <h1 className="opacity-0 relative text-[128px] font-light leading-30 tracking-[-0.07em] text-center text-foreground">
+      <h1 className="opacity-0 relative font-light tracking-[-0.07em] text-center text-foreground text-[48px] leading-11 md:text-[64px] md:leading-15 lg:text-[100px] lg:leading-24 xl:text-[128px] xl:leading-30">
         Sophisticated <br /> <span className="second-line inline-block">skincare</span>
       </h1>
-      <p className="uppercase absolute font-normal text-sm/[24px] bottom-6.5 left-8 whitespace-nowrap">
+      <p className="mt-4 text-center font-semibold text-sm/[24px] text-foreground/60 whitespace-nowrap lg:absolute lg:bottom-6.5 lg:left-8 lg:text-left lg:font-normal lg:uppercase lg:text-foreground">
         Skinstric developed an A.I. that creates <br />
         a highly-personalised routine tailored to <br />
         what your skin needs.
       </p>
+      <div className="mt-4 lg:hidden">
+        <DiamondButton
+          href="/testing"
+          direction="right"
+          label="Enter Experience"
+        />
+      </div>
+      <DottedDiamond
+        size={368}
+        className="lg:hidden md:scale-133"
+      />
+      <DottedDiamond
+        size={445}
+        className="lg:hidden md:scale-133"
+      />
       <DottedDiamond
         size={602}
-        className="right-side top-1/2 -translate-y-1/2 right-0 translate-x-1/2"
+        className="right-side top-1/2 -translate-y-1/2 right-0 translate-x-1/2 hidden lg:block"
       />
       <div
         onMouseEnter={enterTakeTest}
         onMouseLeave={leaveTakeTest}
-        className="right-side absolute top-1/2 -translate-y-1/2 right-8"
+        className="right-side absolute top-1/2 -translate-y-1/2 right-8 hidden lg:block"
       >
         <DiamondButton
           href="/testing"
@@ -37,12 +52,12 @@ export default function Home() {
       </div>
       <DottedDiamond
         size={602}
-        className="left-side top-1/2 -translate-y-1/2 left-0 -translate-x-1/2"
+        className="left-side top-1/2 -translate-y-1/2 left-0 -translate-x-1/2 hidden lg:block"
       />
       <div
         onMouseEnter={enterDiscover}
         onMouseLeave={leaveDiscover}
-        className="left-side absolute top-1/2 -translate-y-1/2 left-8"
+        className="left-side absolute top-1/2 -translate-y-1/2 left-8 hidden lg:block"
       >
         <DiamondButton
           direction="left"
