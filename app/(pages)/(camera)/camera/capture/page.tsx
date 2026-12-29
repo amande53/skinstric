@@ -43,8 +43,8 @@ const CapturePage = () => {
       {sendError && <p className="relative">{sendError}</p>}
 
       {isLoading && (
-        <div className="relative flex flex-col items-center">
-          <p className="text-xl animate-pulse">Analyzing image...</p>
+        <div className="relative flex flex-col items-center p-6 rounded-lg shadow-lg bg-background opacity-50 text-foreground [--foreground:#1a1b1c]">
+          <p className="text-xl uppercase animate-pulse">Analyzing image...</p>
           <LoadingDots />
         </div>
       )}
