@@ -4,12 +4,16 @@ A web app that takes a photo and shows an A.I.'s predictions for race, age, and 
 
 I built this as part of a virtual internship, working from a Figma design and an example site.
 
+**Live site:** [skinstric-chi.vercel.app](https://skinstric-chi.vercel.app)
+
 ## Features
 
 - Name and location form with validation
-- Photo upload with loading and error messages
+- Photo upload with a preview, a loading screen, and success and error messages
+- Selfie camera with retake, and a message if the camera is blocked
 - Demographics page with confidence scores and an animated circle
 - Predictions users can correct
+- Phone, tablet, and desktop layouts
 - Page and hover animations
 
 ## Built with
@@ -28,7 +32,4 @@ npm run dev
 
 Then open [http://localhost:3000](http://localhost:3000).
 
-## Coming next
-
-- Taking a selfie with the camera
-- Tablet and mobile layouts
+The camera works on `localhost` or a secure `https` address.
